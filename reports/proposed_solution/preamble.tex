@@ -1,0 +1,33 @@
+% preamble.tex — dùng chung cho proposed_solution_slides.tex
+% FALLBACK STYLE — chưa có BEAMER_SOP.md/colors.tex/math-macros.tex gốc của
+% người dùng (xem ../../00_governance/DECISION_LOG.md, mục 2026-06-21).
+% Theo quy tắc của skill latex-beamer-generator: KHÔNG đặt \usepackage{}
+% trong các file slides/*.tex — mọi package nằm ở đây.
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+
+% Bảng màu fallback đơn giản (không có colors.tex gốc để tái dùng)
+\definecolor{hcmueBlue}{RGB}{0,70,140}
+\definecolor{warnRed}{RGB}{180,30,30}
+\setbeamercolor{title}{fg=hcmueBlue}
+\setbeamercolor{frametitle}{bg=hcmueBlue,fg=white}
+\setbeamercolor{structure}{fg=hcmueBlue}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\newcommand{\noResultBanner}{%
+  \begin{center}
+  \footnotesize\textcolor{warnRed}{\textbf{CHƯA CÓ KẾT QUẢ THỰC NGHIỆM ---
+  KHÔNG ĐƯỢC ĐIỀN SỐ LIỆU GIẢ.}}
+  \end{center}%
+}

@@ -1,0 +1,42 @@
+\documentclass[11pt, aspectratio=169]{beamer}
+
+\setbeamersize{text margin left=9mm, text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+
+\makeatletter
+\def\input@path{{./}}
+\makeatother
+\usetheme{HCMUE_Theme}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta}
+\usepackage{polyglossia}
+\setmainlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{Arial}
+\setsansfont{Arial}
+
+\title[Nhận diện bệnh lá cà chua]{\texorpdfstring{\BreeSerifFont Nhận diện bệnh lá cà chua}{Nhan dien benh la ca chua}}
+\subtitle{Giải pháp đề xuất: \texttt{Custom\_cnn}}
+\author[Nhóm 2]{Đỗ Minh Khánh Ngân \and Trần Gia Huy \and Nguyễn Tấn Phát}
+\institute{Trường ĐH Sư phạm TP.HCM · GVHD: TS. Lê Thanh Tùng}
+\date{27/06/2026}
+
+\begin{document}
+
+\begin{frame}
+    \maketitle
+\end{frame}
+
+\begin{frame}{Mục lục}
+    \tableofcontents
+\end{frame}
+
+\input{sections/01-mo-dau}
+\input{sections/02-eda}
+\input{sections/03-model-pipeline}
+\input{sections/04-ky-vong}
+
+\end{document}

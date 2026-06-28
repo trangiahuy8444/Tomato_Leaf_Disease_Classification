@@ -1,0 +1,58 @@
+\section{Bài toán \& giải pháp}
+
+\begin{frame}{Bài toán \& phạm vi}
+    \small
+    \textbf{Bài toán:} Cho 1 ảnh chụp lá cà chua, máy tính đoán đó là bệnh gì (hoặc lá khỏe).
+
+    \vspace{0.3em}
+    \begin{center}
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{ll}
+            \toprule
+            \textbf{Đầu vào} & \textbf{Đầu ra} \\
+            \midrule
+            1 ảnh màu (RGB) & 1 trong 10 nhãn \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+
+    \vspace{0.3em}
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item 9 loại bệnh + 1 lớp \textbf{lá khỏe}
+        \item Xây pipeline huấn luyện \& đánh giá có kiểm soát
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Vì sao đề xuất Custom CNN?}
+    \small
+    So sánh 3 kiến trúc trong cùng protocol:
+
+    \vspace{0.2em}
+    \footnotesize
+    \begin{center}
+        \renewcommand{\arraystretch}{1.15}
+        \begin{tabular}{lcc}
+            \toprule
+            \textbf{Tiêu chí} & \textbf{Custom CNN} & \textbf{MobileNetV2 / EffNetB0} \\
+            \midrule
+            Pretrained & Không & ImageNet \\
+            Tổng tham số & 459\,722 & 2.27M / 4.06M \\
+            Mục đích & Học từ đầu & Transfer learning \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+
+    % \vspace{0.2em}
+    % \tiny
+    % Nguồn: \texttt{parameter\_count.json} từ smoke run v1.3 (đo runtime Keras).
+
+    \vspace{0.2em}
+    \small
+    \begin{enumerate}
+        \setlength{\itemsep}{0.1em}
+        \item Gọn, dễ giải thích, dễ tái lập
+        \item Phản ánh trực tiếp chất lượng dataset \& split
+        \item Baseline công bằng so với transfer learning
+    \end{enumerate}
+\end{frame}

@@ -1,0 +1,68 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{kaustubhb999}(2020)]{kaggle_tomatoleaf}
+{kaustubhb999}.
+\newblock {Tomato Leaf Disease Detection (dataset)}.
+\newblock Kaggle Datasets, 2020.
+\newblock URL \url{https://www.kaggle.com/datasets/kaustubhb999/tomatoleaf}.
+\newblock Truy cập ngày 21/06/2026. Số lớp/số ảnh chính xác sẽ
+  được xác minh trong notebooks/00\_dataset\_eda.ipynb.
+
+\bibitem[{Keras}(2024)]{keras2024applications}
+{Keras}.
+\newblock {Keras Applications}.
+\newblock Keras API Documentation, 2024.
+\newblock URL \url{https://keras.io/api/applications/}.
+\newblock Bao gồm MobileNetV2 và EfficientNetB0. Truy cập ngày
+  21/06/2026.
+
+\bibitem[Mati{\'c}(2021)]{matic2021tomato}
+Slavica Mati{\'c}.
+\newblock {A Review of the Most Common and Economically Important Diseases That
+  Undermine the Cultivation of Tomato Crop in the Mediterranean Basin}.
+\newblock \emph{Agronomy}, 11\penalty0 (11):\penalty0 2188, 2021.
+\newblock \doi{10.3390/agronomy11112188}.
+\newblock URL \url{https://www.mdpi.com/2073-4395/11/11/2188}.
+\newblock Bài báo khoa học đã bình duyệt (peer-reviewed), open access.
+  Dùng làm nguồn cho phát biểu thận trọng về ảnh hưởng của
+  bệnh lá đến năng suất/chất lượng cà chua. Truy cập và xác
+  minh ngày 21/06/2026.
+
+\bibitem[Pan and Yang(2010)]{pan2010survey}
+Sinno~Jialin Pan and Qiang Yang.
+\newblock {A Survey on Transfer Learning}.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering},
+  22\penalty0 (10):\penalty0 1345--1359, 2010.
+\newblock \doi{10.1109/TKDE.2009.191}.
+
+\bibitem[Sandler et~al.(2018)Sandler, Howard, Zhu, Zhmoginov, and
+  Chen]{sandler2018mobilenetv2}
+Mark Sandler, Andrew Howard, Menglong Zhu, Andrey Zhmoginov, and Liang-Chieh
+  Chen.
+\newblock {MobileNetV2: Inverted Residuals and Linear Bottlenecks}.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 4510--4520, Salt Lake City, UT, USA, 2018.
+\newblock URL \url{https://arxiv.org/abs/1801.04381}.
+
+\bibitem[Tan and Le(2019)]{tan2019efficientnet}
+Mingxing Tan and Quoc~V. Le.
+\newblock {EfficientNet: Rethinking Model Scaling for Convolutional Neural
+  Networks}.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning (ICML)}, volume~97, pages 6105--6114. PMLR, 2019.
+\newblock URL \url{https://arxiv.org/abs/1905.11946}.
+
+\bibitem[{TensorFlow}(2024)]{tensorflow2024transferlearning}
+{TensorFlow}.
+\newblock {Transfer learning and fine-tuning}.
+\newblock TensorFlow Core Guide, 2024.
+\newblock URL
+  \url{https://www.tensorflow.org/tutorials/images/transfer_learning}.
+\newblock Truy cập ngày 21/06/2026.
+
+\end{thebibliography}

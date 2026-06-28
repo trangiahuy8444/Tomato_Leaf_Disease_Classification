@@ -1,0 +1,370 @@
+% proposed_solution_report.tex
+% FALLBACK STYLE — chưa có BEAMER_SOP.md/colors.tex/math-macros.tex gốc của
+% người dùng (xem ../../00_governance/DECISION_LOG.md, mục 2026-06-21).
+% Biên dịch: xelatex -> bibtex -> xelatex -> xelatex (xem README.md gốc dự án).
+%
+% Đây là BÁO CÁO ĐỀ XUẤT, viết trước khi có kết quả thực nghiệm thật.
+% Mọi số liệu "kỳ vọng" trong file này là kế hoạch/giả định, KHÔNG phải
+% kết quả đo được. CHƯA CÓ KẾT QUẢ THỰC NGHIỆM — KHÔNG ĐƯỢC ĐIỀN SỐ LIỆU GIẢ.
+
+\documentclass[12pt]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{natbib}
+\bibliographystyle{plainnat}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{1.2em}
+
+\newcommand{\TODOcitation}{\textcolor{red}{[TODO: citation needed]}}
+
+\title{%
+  \large Trường Đại học Sư phạm Thành phố Hồ Chí Minh \\
+  \large Khoa Công nghệ Thông tin \\[1.2em]
+  \Large\bfseries Đề xuất giải pháp nhận diện bệnh lá cà chua sử dụng
+  EfficientNetB0 kết hợp tăng cường dữ liệu, học chuyển giao và tinh
+  chỉnh mô hình \\[0.6em]
+  \large (Proposed Solution Report)
+}
+\author{%
+  Nhóm 2 --- Môn Deep Learning, Học kỳ 3 \\
+  KHMT836019 --- Đỗ Minh Khánh Ngân \\
+  KHMT830612 --- Trần Gia Huy \\
+  KHMT830626 --- Nguyễn Tấn Phát \\[0.4em]
+  \small Giảng viên hướng dẫn: TS. Lê Thanh Tùng
+}
+\date{Thứ Bảy, ngày 27/06/2026}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \IfFileExists{../../assets/logo_hcmue.png}{%
+    \includegraphics[width=3.5cm]{../../assets/logo_hcmue.png}\\[1em]
+  }{%
+    % Logo chưa có — xem assets/README.md. Không làm lỗi compile.
+  }
+  \vspace{2cm}
+  \maketitle
+\end{titlepage}
+
+\section{Đặt vấn đề}
+
+Bệnh trên lá cây trồng là một trong những nguyên nhân chính gây sụt giảm
+năng suất nông nghiệp. Đối với cây cà chua, việc phát hiện sớm các bệnh lá
+phổ biến (đốm vi khuẩn, mốc sương, virus xoăn vàng lá...) thường phụ thuộc
+vào kinh nghiệm quan sát thủ công của nông dân hoặc chuyên gia nông
+nghiệp. Cách làm này tốn thời gian, khó mở rộng quy mô, và có thể thiếu
+nhất quán giữa các lần đánh giá khác nhau.
+
+Học sâu (Deep Learning), đặc biệt là Mạng nơ-ron tích chập (Convolutional
+Neural Network --- CNN), đã cho thấy khả năng phân loại ảnh hiệu quả trong
+nhiều bài toán thị giác máy tính. Dự án này khảo sát khả năng áp dụng CNN
+để hỗ trợ nhận diện bệnh lá cà chua từ ảnh chụp đơn lẻ, như một công cụ hỗ
+trợ tham khảo, không thay thế chẩn đoán của chuyên gia.
+
+\section{Ý nghĩa thực tiễn}
+
+Một hệ thống phân loại ảnh lá cà chua hoạt động tốt có thể đóng vai trò
+như công cụ hỗ trợ tầm soát ban đầu: giúp người trồng nhanh chóng có một
+gợi ý về loại bệnh khả nghi trước khi tham khảo ý kiến chuyên gia. Trong
+phạm vi học thuật của môn học, dự án còn có ý nghĩa thực hành quan trọng:
+cho phép nhóm so sánh trực tiếp ba hướng tiếp cận CNN phổ biến (tự xây
+dựng so với học chuyển giao --- Transfer Learning) trên cùng một bài toán
+và cùng một bộ dữ liệu, từ đó rút ra hiểu biết về đánh đổi giữa độ chính
+xác, chi phí huấn luyện và khả năng triển khai thực tế.
+
+\section{Phát biểu bài toán}
+
+Bài toán được giới hạn ở \textbf{phân loại ảnh lá cà chua đa lớp}
+(multiclass image classification):
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Đầu vào:} một ảnh lá cà chua (ảnh đơn, đã được chụp sẵn,
+    không yêu cầu phát hiện vị trí lá trong ảnh).
+  \item \textbf{Đầu ra:} tên lớp bệnh hoặc lớp lá khỏe mạnh tương ứng.
+\end{itemize}
+
+Trong giai đoạn hiện tại, dự án \textbf{không} triển khai Object Detection,
+YOLO, Image Segmentation, phát hiện nhiều lá trong một ảnh, khoanh vùng
+chính xác vị trí tổn thương, hay ứng dụng web/di động hoàn chỉnh. Các
+hướng này được ghi nhận trong phần Hướng phát triển tương lai.
+
+\section{Mô tả dataset dự kiến sử dụng}
+
+Dataset dự kiến sử dụng là \emph{Tomato Leaf Disease Detection}, công khai
+trên Kaggle bởi tác giả kaustubhb999
+\citep{kaggle_tomatoleaf}\footnote{\url{https://www.kaggle.com/datasets/kaustubhb999/tomatoleaf}}.
+Theo trang dataset và các bài viết liên quan của chính tác giả, dataset
+bao gồm ảnh lá cà chua được gán nhãn theo nhiều lớp bệnh phổ biến (ví dụ:
+đốm vi khuẩn, mốc sương sớm, mốc sương muộn, mốc lá, đốm Septoria, nhện đỏ
+hai đốm, đốm mục tiêu, virus xoăn vàng lá, virus khảm) cùng một lớp lá
+khỏe mạnh.
+
+\textbf{Quan trọng:} số lớp chính xác, số ảnh chính xác trên mỗi lớp, kích
+thước ảnh, và mức độ mất cân bằng lớp \textbf{chưa được xác minh bằng số
+liệu thật} ở thời điểm viết báo cáo đề xuất này. Việc xác minh sẽ được
+thực hiện trong notebook \texttt{notebooks/00\_dataset\_eda.ipynb} khi
+dataset được tải trực tiếp trên Google Colab, theo đúng nguyên tắc không
+giả định cứng cấu trúc dataset (xem
+\texttt{00\_governance/EXPERIMENT\_RULES.md} của dự án). Báo cáo cuối kỳ
+sẽ trình bày các số liệu thật này.
+
+\section{Khó khăn của bài toán}
+
+Một số khó khăn dự kiến của bài toán, dựa trên đặc điểm chung của các bộ
+dữ liệu ảnh bệnh lá cây:
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Sự tương đồng giữa các lớp bệnh:} một số bệnh lá có biểu
+    hiện trực quan gần giống nhau ở giai đoạn đầu (ví dụ các loại đốm
+    lá), dễ gây nhầm lẫn cho mô hình.
+  \item \textbf{Khả năng mất cân bằng lớp (class imbalance):} số ảnh giữa
+    các lớp bệnh có thể không đồng đều; cần được xác minh và xử lý đúng
+    cách (xem Mục 11).
+  \item \textbf{Nguy cơ rò rỉ dữ liệu (data leakage):} nếu dataset chứa
+    ảnh gần trùng nhau (chụp liên tiếp cùng một lá), việc chia tập
+    train/validation/test không cẩn thận có thể khiến mô hình "nhìn thấy"
+    dữ liệu test một cách gián tiếp.
+  \item \textbf{Khả năng tổng quát hoá ngoài điều kiện thu thập:} ảnh
+    trong dataset thường được chụp trong điều kiện kiểm soát (phông nền,
+    ánh sáng), có thể không đại diện đầy đủ cho ảnh chụp ngoài đồng ruộng
+    thực tế.
+\end{itemize}
+
+\section{Cơ sở lựa chọn EfficientNetB0}
+
+EfficientNetB0 được chọn làm giải pháp đề xuất chính vì ba lý do kỹ thuật
+chính, dựa trên bài báo gốc của
+\citet{tan2019efficientnet}\footnote{Tan, M., Le, Q.V. (2019).
+\url{https://arxiv.org/abs/1905.11946}}:
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Compound scaling:} thay vì chỉ tăng độ sâu (depth), độ
+    rộng (width), hoặc độ phân giải ảnh đầu vào (resolution) một cách
+    riêng lẻ, EfficientNet đề xuất một hệ số ghép (compound coefficient)
+    để tăng đồng thời và cân bằng ba chiều này, giúp mô hình sử dụng tài
+    nguyên tính toán hiệu quả hơn so với việc chỉ tăng một chiều.
+  \item \textbf{Hiệu quả tham số đã được chứng minh trên ImageNet:} theo
+    \citet{tan2019efficientnet}, EfficientNet đạt độ chính xác cạnh tranh
+    trên ImageNet với số tham số và chi phí tính toán (FLOPS) thấp hơn
+    đáng kể so với nhiều kiến trúc CNN trước đó.
+  \item \textbf{Sẵn có dưới dạng pretrained trong Keras Applications}
+    \citep{keras2024applications}, cho phép áp dụng học chuyển giao
+    (Transfer Learning) trực tiếp mà không cần huấn luyện từ đầu.
+\end{enumerate}
+
+Việc lựa chọn EfficientNetB0 thay vì các kiến trúc khác (ví dụ ResNet50)
+chủ yếu dựa trên cân nhắc giữa độ chính xác kỳ vọng và chi phí tính toán
+phù hợp với tài nguyên Colab miễn phí; câu hỏi này được thảo luận thêm
+trong \texttt{anticipated\_questions.md}. \textbf{Lưu ý:} việc EfficientNetB0
+là giải pháp đề xuất chính không đồng nghĩa với việc nó sẽ được kết luận là
+tốt nhất --- kết luận đó chỉ được đưa ra sau khi có kết quả thực nghiệm
+thật từ cả ba mô hình (xem Mục 13).
+
+\section{Pipeline đề xuất}
+
+Pipeline xử lý ảnh đầu vào dự kiến cho EfficientNetB0:
+
+\begin{center}
+\begin{tabular}{c}
+Ảnh đầu vào (Image input) \\
+$\downarrow$ \\
+Tiền xử lý (Preprocessing: resize, chuẩn hoá theo backbone) \\
+$\downarrow$ \\
+Tăng cường dữ liệu (Data Augmentation, chỉ áp dụng cho tập train) \\
+$\downarrow$ \\
+Backbone EfficientNetB0 pretrained trên ImageNet \\
+$\downarrow$ \\
+Trích xuất đặc trưng (Feature extraction) \\
+$\downarrow$ \\
+Tinh chỉnh mô hình (Fine-tuning một phần lớp cuối backbone) \\
+$\downarrow$ \\
+Lớp phân loại (Classification head) \\
+$\downarrow$ \\
+Softmax \\
+$\downarrow$ \\
+Dự đoán lớp bệnh
+\end{tabular}
+\end{center}
+
+Cùng pipeline tổng quát này (trừ bước preprocessing đặc thù của từng
+backbone) được áp dụng nhất quán cho cả ba giải pháp để đảm bảo so sánh
+công bằng (xem Mục 13).
+
+\section{Tăng cường dữ liệu (Data Augmentation)}
+
+Tăng cường dữ liệu là kỹ thuật tạo thêm biến thể của ảnh huấn luyện (xoay,
+lật, thay đổi độ sáng/độ tương phản trong giới hạn hợp lý, zoom nhẹ...) để
+giảm nguy cơ học vẹt (overfitting) khi dataset có kích thước hạn chế.
+Augmentation dự kiến \textbf{chỉ áp dụng cho tập train}; tập validation và
+test giữ nguyên, không augmentation ngẫu nhiên, để đảm bảo đánh giá phản
+ánh đúng dữ liệu thật. Chính sách augmentation cụ thể (loại biến đổi, biên
+độ) sẽ được chốt và ghi vào file cấu hình JSON khi triển khai
+\texttt{notebooks/00\_dataset\_eda.ipynb} và áp dụng nhất quán cho cả ba
+mô hình, trừ phần preprocessing bắt buộc riêng của từng backbone.
+
+\section{Học chuyển giao (Transfer Learning)}
+
+Học chuyển giao (Transfer Learning) là phương pháp tái sử dụng tri thức đã
+học từ một mô hình được huấn luyện trên một bài toán/dataset lớn (ở đây là
+ImageNet) cho một bài toán mới có ít dữ liệu hơn
+\citep{pan2010survey}. Lý do Transfer Learning phù hợp với dự án này:
+
+\begin{itemize}[leftmargin=2em]
+  \item Dataset Tomato Leaf Disease có quy mô nhỏ hơn nhiều so với
+    ImageNet; huấn luyện một mạng sâu từ đầu (from scratch) với lượng dữ
+    liệu này có nguy cơ overfitting cao hơn.
+  \item Các đặc trưng cấp thấp (biên dạng, màu sắc, texture) học được từ
+    ImageNet có khả năng tái sử dụng tốt cho ảnh lá cây, theo hướng dẫn
+    chính thức của TensorFlow về Transfer Learning
+    \citep{tensorflow2024transferlearning}.
+\end{itemize}
+
+Quy trình hai giai đoạn dự kiến:
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Feature extraction:} đóng băng (freeze) toàn bộ backbone
+    EfficientNetB0, chỉ huấn luyện lớp phân loại (classification head)
+    mới thêm vào phía trên.
+  \item \textbf{Fine-tuning:} sau khi head đã ổn định, mở (unfreeze) một
+    phần các lớp cuối của backbone, huấn luyện tiếp với learning rate nhỏ
+    hơn đáng kể so với giai đoạn feature extraction, theo đúng khuyến nghị
+    của TensorFlow \citep{tensorflow2024transferlearning} (không mở toàn
+    bộ backbone một cách tùy tiện).
+\end{enumerate}
+
+\section{Tinh chỉnh mô hình (Fine-tuning)}
+
+Fine-tuning khác với feature extraction ở điểm: feature extraction giữ
+nguyên toàn bộ trọng số backbone (chỉ học classification head), trong khi
+fine-tuning cho phép một phần trọng số backbone tiếp tục được cập nhật,
+với learning rate nhỏ để tránh phá vỡ các đặc trưng đã học từ ImageNet
+\citep{tensorflow2024transferlearning}. Trong dự án này, điểm bắt đầu
+fine-tuning (layer nào được mở) và learning rate tương ứng sẽ được chọn
+dựa trên hiệu năng trên tập validation, \textbf{không} dựa trên tập test
+(xem nguyên tắc so sánh công bằng, Mục 13 và
+\texttt{00\_governance/EXPERIMENT\_RULES.md}).
+
+\section{Thiết kế thực nghiệm dự kiến}
+
+Thiết kế thực nghiệm dự kiến (sẽ chốt chi tiết trong file cấu hình JSON ở
+Giai đoạn 3 của dự án):
+
+\begin{itemize}[leftmargin=2em]
+  \item Chia dữ liệu phân tầng (stratified split): Train 70\% / Validation
+    15\% / Test 15\%, không để một ảnh xuất hiện ở nhiều tập.
+  \item Chạy lặp lại với 3 seed cố định: \texttt{42}, \texttt{123},
+    \texttt{2026}, để đánh giá độ ổn định của kết quả.
+  \item Callback huấn luyện: \texttt{ModelCheckpoint} (theo validation
+    loss), \texttt{EarlyStopping}, \texttt{ReduceLROnPlateau} hoặc
+    learning-rate scheduler có giải thích, \texttt{CSVLogger},
+    \texttt{TerminateOnNaN}.
+  \item Toàn bộ huấn luyện/fine-tuning/đánh giá chính thức chạy trên
+    Google Colab, không chạy trên máy local.
+\end{itemize}
+
+\section{Chỉ số đánh giá}
+
+Theo \texttt{00\_governance/EXPERIMENT\_RULES.md}, bộ chỉ số đánh giá bắt
+buộc gồm: Accuracy; Precision/Recall/F1-score macro; Precision/Recall/F1-score
+weighted; Precision/Recall/F1-score theo từng lớp (per-class); Ma trận
+nhầm lẫn (Confusion Matrix); đường cong loss/accuracy theo epoch trên tập
+train và validation; số tham số mô hình; dung lượng file model; thời gian
+huấn luyện; độ trễ inference. Macro F1 được xem là chỉ số quan trọng khi
+phát hiện mất cân bằng lớp, vì accuracy đơn lẻ có thể gây hiểu nhầm trong
+trường hợp đó.
+
+\section{Kế hoạch so sánh với Custom CNN và MobileNetV2}
+
+Ba giải pháp (Custom CNN, MobileNetV2, EfficientNetB0) sẽ được so sánh
+\textbf{công bằng}, dùng chung: cùng manifest train/validation/test, cùng
+cách mã hoá nhãn, cùng input resolution (nếu hợp lý), cùng augmentation
+policy cho tập train, cùng 3 seed, cùng nguyên tắc early stopping, cùng
+tiêu chí chọn checkpoint theo validation, và cùng tập test dùng đúng một
+lần cho đánh giá cuối cùng. Notebook \texttt{04\_model\_comparison.ipynb}
+sẽ chỉ đọc lại artifact thật từ ba notebook huấn luyện, tính
+trung bình và độ lệch chuẩn qua 3 seed, và tổng hợp bảng so sánh --- không
+huấn luyện lại mô hình.
+
+\textbf{EfficientNetB0 sẽ không được tuyên bố là tốt nhất trong báo cáo
+này.} Kết luận về mô hình phù hợp nhất chỉ được đưa ra sau khi có đủ kết
+quả thật từ 3 seed cho cả ba mô hình.
+
+\section{Kết quả kỳ vọng}
+
+\textbf{Lưu ý quan trọng: các nội dung trong mục này là kỳ vọng/giả định
+lập kế hoạch, hoàn toàn KHÔNG phải số liệu thực nghiệm thật.
+CHƯA CÓ KẾT QUẢ THỰC NGHIỆM --- KHÔNG ĐƯỢC ĐIỀN SỐ LIỆU GIẢ.}
+
+Dựa trên đặc điểm kỹ thuật đã công bố của các kiến trúc liên quan
+\citep{sandler2018mobilenetv2, tan2019efficientnet}, nhóm \emph{kỳ vọng
+một cách định tính} (không phải số liệu) rằng:
+
+\begin{itemize}[leftmargin=2em]
+  \item Custom CNN sẽ có số tham số nhỏ nhất nhưng độ chính xác dự kiến
+    thấp hơn hai mô hình Transfer Learning, do không có tri thức trước
+    từ ImageNet.
+  \item MobileNetV2 dự kiến có thời gian inference và dung lượng model
+    cạnh tranh nhất nhờ depthwise separable convolution
+    \citep{sandler2018mobilenetv2}, phù hợp với kịch bản triển khai trên
+    thiết bị hạn chế tài nguyên.
+  \item EfficientNetB0 dự kiến đạt độ chính xác cạnh tranh nhờ compound
+    scaling \citep{tan2019efficientnet}, nhưng chi phí tính toán cụ thể so
+    với MobileNetV2 trên dataset này \textbf{chưa biết trước} và chỉ được
+    xác định qua thực nghiệm thật.
+\end{itemize}
+
+Những kỳ vọng định tính trên có thể đúng hoặc sai; báo cáo cuối kỳ sẽ trình
+bày kết quả thật và đối chiếu lại với các kỳ vọng này một cách trung thực.
+
+\section{Rủi ro và hạn chế}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Rủi ro dữ liệu:} dataset có thể mất cân bằng lớp hoặc chứa
+    ảnh gần trùng, cần xử lý cẩn thận để tránh data leakage (xem Mục 6).
+  \item \textbf{Rủi ro tài nguyên Colab:} giới hạn thời lượng GPU miễn phí
+    có thể ảnh hưởng số epoch/số seed có thể chạy trong thời gian cho
+    phép.
+  \item \textbf{Hạn chế phạm vi:} mô hình chỉ phân loại ảnh lá đơn, đã
+    được chụp sẵn trong điều kiện tương đối kiểm soát; chưa xử lý ảnh chụp
+    ngoài đồng ruộng với nhiều lá, nền phức tạp, hoặc điều kiện ánh sáng
+    bất lợi.
+  \item \textbf{Hạn chế đánh giá:} 3 seed giúp ước lượng độ ổn định nhưng
+    không thay thế hoàn toàn cho kiểm định thống kê chính thức (ví dụ
+    kiểm định giả thuyết) giữa các mô hình.
+\end{itemize}
+
+\section{Kế hoạch thực hiện}
+
+\begin{enumerate}[leftmargin=2em]
+  \item Hoàn thiện 6 notebook Colab (\texttt{00\_dataset\_eda.ipynb} đến
+    \texttt{05\_inference\_demo.ipynb}).
+  \item Chạy \texttt{00\_dataset\_eda.ipynb} trên Colab để xác minh dataset
+    thật và tạo manifest dùng chung.
+  \item Chạy lần lượt \texttt{01\_custom\_cnn.ipynb},
+    \texttt{02\_mobilenetv2.ipynb}, \texttt{03\_efficientnetb0.ipynb}, mỗi
+    notebook 3 seed.
+  \item Tải artifact thật về, kiểm tra tính đầy đủ/nhất quán, đăng ký vào
+    \texttt{00\_governance/RESULT\_REGISTRY.md}.
+  \item Chạy \texttt{04\_model\_comparison.ipynb} để tổng hợp kết quả thật.
+  \item Hoàn thiện báo cáo cuối kỳ (15--20 trang), slide cuối kỳ, tài liệu
+    A--Z, và demo suy luận (\texttt{05\_inference\_demo.ipynb}).
+\end{enumerate}
+
+\bibliography{references}
+
+\end{document}

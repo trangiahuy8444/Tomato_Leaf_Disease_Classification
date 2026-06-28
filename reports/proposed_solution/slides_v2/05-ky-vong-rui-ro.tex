@@ -1,0 +1,37 @@
+% slides_v2/05-ky-vong-rui-ro.tex — Kết quả kỳ vọng (định tính, không phải
+% số liệu thật) & Rủi ro/hạn chế
+%
+% v2 — Fix 4 (Giai đoạn 2.1): bỏ khẳng định chắc chắn "Custom CNN: ít tham
+% số nhất", thay bằng phát biểu có hedge (baseline, số tham số thật sẽ
+% thống kê sau khi xây mô hình).
+% v2 — Fix 1: thay \cite{...} bằng macro trích dẫn ngắn cố định.
+
+\begin{frame}{Kết quả kỳ vọng (định tính --- chưa phải số liệu thật)}
+  \noResultBanner
+  \begin{itemize}\small
+    \item \textbf{Custom CNN}: được thiết kế theo hướng nhỏ gọn và đóng
+      vai trò baseline; số tham số thực tế sẽ được thống kê sau khi mô
+      hình được xây dựng. Kỳ vọng độ chính xác thấp hơn 2 mô hình Transfer
+      Learning (không có tri thức từ ImageNet).
+    \item \textbf{MobileNetV2}: kỳ vọng cạnh tranh nhất về thời gian
+      inference \& dung lượng model, nhờ depthwise separable convolution,
+      theo \citeSandler.
+    \item \textbf{EfficientNetB0}: kỳ vọng độ chính xác cạnh tranh nhờ
+      compound scaling, theo \citeTanLe; chi phí tính toán so với
+      MobileNetV2 \textbf{chưa biết trước} --- chỉ thực nghiệm thật mới
+      trả lời được.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rủi ro \& hạn chế}
+  \begin{itemize}\small
+    \item Dataset có thể mất cân bằng lớp hoặc ảnh gần trùng $\rightarrow$
+      nguy cơ data leakage.
+    \item Giới hạn thời lượng GPU Colab miễn phí $\rightarrow$ ảnh hưởng
+      số epoch/số seed có thể chạy.
+    \item Phạm vi hiện tại: ảnh lá đơn, điều kiện tương đối kiểm soát ---
+      chưa xử lý ảnh đồng ruộng phức tạp.
+    \item 3 seed giúp ước lượng độ ổn định nhưng chưa thay thế kiểm định
+      thống kê chính thức.
+  \end{itemize}
+\end{frame}

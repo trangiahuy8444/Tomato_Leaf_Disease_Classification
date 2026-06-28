@@ -1,0 +1,1 @@
+image_id,relative_path,class_name,class_index,source_partition,file_extension,file_size_bytes,width,height,channels,decode_status,sha256,perceptual_hash,perceptual_hash_dhash,exact_duplicate_group,near_duplicate_candidate_group,is_exact_duplicate,selected_for_split,exclusion_reason,source_group_id,source_group_method

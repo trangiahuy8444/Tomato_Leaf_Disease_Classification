@@ -1,0 +1,73 @@
+% preamble_v2.tex — dùng chung cho proposed_solution_slides_v2.tex
+% FALLBACK STYLE — chưa có BEAMER_SOP.md/colors.tex/math-macros.tex gốc của
+% người dùng (xem ../../00_governance/DECISION_LOG.md, mục 2026-06-21).
+% Theo quy tắc của skill latex-beamer-generator: KHÔNG đặt \usepackage{}
+% trong các file slides/*.tex hoặc slides_v2/*.tex — mọi package nằm ở đây.
+%
+% PHIÊN BẢN v2 (Giai đoạn 2.1, Fix 1) — khác preamble.tex (v1) ở 2 điểm:
+%   1. Thêm \usepackage{natbib}: nguyên nhân gốc của lỗi citation dài/lỗi
+%      trên slide v1 (dạng "[Sandler et al.(2018)Sandler, Howard, Zhu...]")
+%      là do bibliographystyle "plainnat" ghi text rút gọn kiểu natbib vào
+%      đối số optional của \bibitem, nhưng v1 không nạp \usepackage{natbib}
+%      nên \cite{} thường (không phải \citet/\citep của natbib) in thẳng
+%      text optional đó ra màn hình. Nạp natbib ở đây để phòng trường hợp
+%      sau này có \citet/\citep được dùng lại trong slides_v2/.
+%   2. Thêm các macro \citeXxx ngắn, cố định, KHÔNG phụ thuộc vào BibTeX/
+%      natbib cho phần trích dẫn trong nội dung slide chính (xem
+%      slides_v2/03, 05, 01) — cách này tránh hoàn toàn rủi ro citation bị
+%      in sai/lỗi, đảm bảo đúng định dạng ngắn được yêu cầu: "Sandler et
+%      al. (2018)", "Tan & Le (2019)", "Pan & Yang (2010)",
+%      "TensorFlow (2024)". Thông tin nguồn đầy đủ nằm ở slide phụ lục
+%      (slides_v2/07-phu-luc-tham-khao.tex, sau \appendix).
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+
+\usepackage{natbib}
+
+% Fix 2 (Giai đoạn 2.1) — bổ sung sau khi kiểm tra PDF render thực tế:
+% \appendix (đặt trong slides_v2/07-phu-luc-tham-khao.tex) KHÔNG tự động
+% loại slide phụ lục khỏi \inserttotalframenumber trong beamer gốc — đó là
+% hiểu nhầm ban đầu. Hành vi "tổng số slide chính không tính slide sau
+% \appendix" chỉ có được nhờ gói appendixnumberbeamer (Henriques, 2017),
+% nạp ở đây. Đã kiểm chứng bằng cách build PDF và xem trực tiếp số trang ở
+% footline trước/sau khi nạp gói này (xem CHANGELOG.md).
+\usepackage{appendixnumberbeamer}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+
+% Bảng màu fallback đơn giản (không có colors.tex gốc để tái dùng)
+\definecolor{hcmueBlue}{RGB}{0,70,140}
+\definecolor{warnRed}{RGB}{180,30,30}
+\setbeamercolor{title}{fg=hcmueBlue}
+\setbeamercolor{frametitle}{bg=hcmueBlue,fg=white}
+\setbeamercolor{structure}{fg=hcmueBlue}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+% Lưu ý (Fix 2): slide phụ lục tài liệu tham khảo nằm SAU \appendix trong
+% file chính, nên KHÔNG được tính vào \inserttotalframenumber hiển thị ở
+% footline --- người xem không bị hiểu nhầm là phải trình bày hết số slide
+% đó trong 10 phút.
+
+\newcommand{\noResultBanner}{%
+  \begin{center}
+  \footnotesize\textcolor{warnRed}{\textbf{CHƯA CÓ KẾT QUẢ THỰC NGHIỆM ---
+  KHÔNG ĐƯỢC ĐIỀN SỐ LIỆU GIẢ.}}
+  \end{center}%
+}
+
+% --- Macro trích dẫn ngắn, cố định cho slide (Fix 1) ---------------------
+% Thông tin nguồn đầy đủ: xem references_v2.bib và slide phụ lục.
+\newcommand{\citeMatic}{Matić (2021)}
+\newcommand{\citeTanLe}{Tan \& Le (2019)}
+\newcommand{\citeKeras}{Keras (2024)}
+\newcommand{\citePanYang}{Pan \& Yang (2010)}
+\newcommand{\citeTF}{TensorFlow (2024)}
+\newcommand{\citeSandler}{Sandler et al. (2018)}

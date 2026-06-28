@@ -1,0 +1,104 @@
+% references_v2.bib — phiên bản v2, dùng cho proposed_solution_report_v2.tex.
+% Giữ nguyên toàn bộ entry của references.bib (KHÔNG xoá/sửa entry cũ) và
+% bổ sung 1 entry mới (matic2021tomato) phục vụ Fix 3 (Giai đoạn 2.1, Phần A)
+% — câu khẳng định về ảnh hưởng nông nghiệp của bệnh lá cần có nguồn thật.
+% Nguồn mới đã được xác minh qua WebSearch + truy cập trực tiếp trang MDPI
+% ngày 2026-06-21 (xem CHANGELOG.md), không bịa citation.
+
+@inproceedings{sandler2018mobilenetv2,
+  author    = {Sandler, Mark and Howard, Andrew and Zhu, Menglong and Zhmoginov, Andrey and Chen, Liang-Chieh},
+  title     = {{MobileNetV2: Inverted Residuals and Linear Bottlenecks}},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2018},
+  pages     = {4510--4520},
+  address   = {Salt Lake City, UT, USA},
+  eprint    = {1801.04381},
+  eprinttype = {arxiv},
+  url       = {https://arxiv.org/abs/1801.04381}
+}
+
+@inproceedings{tan2019efficientnet,
+  author    = {Tan, Mingxing and Le, Quoc V.},
+  title     = {{EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks}},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning (ICML)},
+  year      = {2019},
+  volume    = {97},
+  pages     = {6105--6114},
+  publisher = {PMLR},
+  eprint    = {1905.11946},
+  eprinttype = {arxiv},
+  url       = {https://arxiv.org/abs/1905.11946}
+}
+
+@article{pan2010survey,
+  author  = {Pan, Sinno Jialin and Yang, Qiang},
+  title   = {{A Survey on Transfer Learning}},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  year    = {2010},
+  volume  = {22},
+  number  = {10},
+  pages   = {1345--1359},
+  doi     = {10.1109/TKDE.2009.191}
+}
+
+@article{ioffe2015batchnorm,
+  author  = {Ioffe, Sergey and Szegedy, Christian},
+  title   = {{Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift}},
+  journal = {Proceedings of the 32nd International Conference on Machine Learning (ICML)},
+  year    = {2015},
+  volume  = {37},
+  pages   = {448--456},
+  eprint  = {1502.03167},
+  eprinttype = {arxiv},
+  url     = {https://arxiv.org/abs/1502.03167}
+}
+
+@article{srivastava2014dropout,
+  author  = {Srivastava, Nitish and Hinton, Geoffrey and Krizhevsky, Alex and Sutskever, Ilya and Salakhutdinov, Ruslan},
+  title   = {{Dropout: A Simple Way to Prevent Neural Networks from Overfitting}},
+  journal = {Journal of Machine Learning Research},
+  year    = {2014},
+  volume  = {15},
+  number  = {1},
+  pages   = {1929--1958}
+}
+
+@misc{tensorflow2024transferlearning,
+  author = {{TensorFlow}},
+  title  = {{Transfer learning and fine-tuning}},
+  year   = {2024},
+  howpublished = {TensorFlow Core Guide},
+  url    = {https://www.tensorflow.org/tutorials/images/transfer_learning},
+  note   = {Truy cập ngày 21/06/2026}
+}
+
+@misc{keras2024applications,
+  author = {{Keras}},
+  title  = {{Keras Applications}},
+  year   = {2024},
+  howpublished = {Keras API Documentation},
+  url    = {https://keras.io/api/applications/},
+  note   = {Bao gồm MobileNetV2 và EfficientNetB0. Truy cập ngày 21/06/2026}
+}
+
+@misc{kaggle_tomatoleaf,
+  author = {{kaustubhb999}},
+  title  = {{Tomato Leaf Disease Detection (dataset)}},
+  year   = {2020},
+  howpublished = {Kaggle Datasets},
+  url    = {https://www.kaggle.com/datasets/kaustubhb999/tomatoleaf},
+  note   = {Truy cập ngày 21/06/2026. Số lớp/số ảnh chính xác sẽ được xác minh trong notebooks/00\_dataset\_eda.ipynb}
+}
+
+@article{matic2021tomato,
+  author  = {Mati{\'c}, Slavica},
+  title   = {{A Review of the Most Common and Economically Important Diseases That Undermine the Cultivation of Tomato Crop in the Mediterranean Basin}},
+  journal = {Agronomy},
+  year    = {2021},
+  volume  = {11},
+  number  = {11},
+  pages   = {2188},
+  doi     = {10.3390/agronomy11112188},
+  url     = {https://www.mdpi.com/2073-4395/11/11/2188},
+  note    = {Bài báo khoa học đã bình duyệt (peer-reviewed), open access. Dùng làm nguồn cho phát biểu thận trọng về ảnh hưởng của bệnh lá đến năng suất/chất lượng cà chua. Truy cập và xác minh ngày 21/06/2026}
+}

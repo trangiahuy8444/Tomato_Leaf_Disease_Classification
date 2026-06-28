@@ -1,0 +1,252 @@
+\documentclass[12pt, aspectratio=169]{beamer}
+
+% 1. Gọi file giao diện
+\usetheme{HCMUE_Theme}
+
+% 2. Các gói phụ trợ
+\usepackage{amsmath, amssymb} % Gói toán học
+\usepackage{booktabs} % Kẻ bảng
+\usepackage{tikz} % Vẽ hình (Graphical Models)
+\usetikzlibrary{bayesnet} 
+\usetikzlibrary{positioning, shapes.geometric, fit}
+
+% --- THÔNG TIN BÀI GIẢNG ---
+\title[Chapter 8: When Models Meet Data]{\texorpdfstring{\BreeSerifFont Chapter 8: When Models Meet Data}{Chapter 8: When Models Meet Data}}
+% Lưu ý: Nếu máy bạn báo lỗi \brandFont, hãy đổi lại thành \textbf hoặc tên font bạn đã định nghĩa
+\subtitle{Linking Mathematics to Core Machine Learning Problems}
+\author[Gia Huy - Trung Hiếu]{Trần Gia Huy \and Lê Trung Hiếu}
+\institute{Nhóm 4}
+\date{\today}
+
+\begin{document}
+
+% === SLIDE 1: TRANG BÌA ===
+\begin{frame}
+    \maketitle
+\end{frame}
+% === SLIDE MỤC LỤC ===
+\begin{frame}{Table of contents}
+    \tableofcontents
+\end{frame}
+% --- Bắt đầu Phần 1 ---
+\section{The Three Core Components} % <--- THÊM DÒNG NÀY
+% === SLIDE 2: 3 THÀNH PHẦN CỐT LÕI ===
+\begin{frame}{1. The Three Core Components}
+    \begin{columns}[T]
+        \begin{column}{0.35\textwidth}
+            \begin{block}{{Data}}
+                Representation as vectors:
+                \[ \mathbf{x}_n \in \mathbb{R}^D \]
+                {\footnotesize Transforming raw attributes (text, pixels) into computable numbers.}
+            \end{block}
+        \end{column}
+        
+        \begin{column}{0.35\textwidth}
+            \begin{block}{{Models}}
+                \begin{itemize}
+                    \item \textbf{Predictor:} $y = f(\mathbf{x}, \theta)$
+                    \item \textbf{Probabilistic:} $p(y | \mathbf{x}, \theta)$
+                \end{itemize}
+            \end{block}
+        \end{column}
+        
+        \begin{column}{0.35\textwidth}
+            \begin{block}{{Learning}}
+                Optimization process:
+                \[ \theta^* = \arg\min_{\theta} \mathcal{L}(\theta) \]
+                {\footnotesize Finding the optimal parameters.}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+% --- Bắt đầu Phần 2 ---
+\section{Empirical Risk Minimization (ERM)} % <--- THÊM DÒNG NÀY
+% === SLIDE 3: ERM ===
+\begin{frame}{2. Empirical Risk Minimization (ERM)}
+    \begin{itemize}
+        \item \textbf{Concept:} Learning without explicit probability assumptions.
+        \item \textbf{Loss Function:} Measures error per example $\ell(y_n, \hat{y}_n)$.
+    \end{itemize}
+
+    \begin{alertblock}{The Overfitting Problem}
+        Reducing empirical risk to 0 on training data often leads to poor generalization.
+    \end{alertblock}
+
+    \vspace{0.3cm}
+    \textbf{Solution: Regularization}
+    \[ \min_{\theta} \left( \underbrace{R_{emp}(\theta)}_{\text{Fit Data}} + \textcolor{HCMUERed}{\lambda \|\theta\|^2}_{\text{Penalty}} \right) \]
+    \small{$\to$ Trade-off between low training error and model simplicity.}
+\end{frame}
+% --- Bắt đầu Phần 3 ---
+\section{Parameter Estimation: The Probabilistic Turn} % <--- THÊM DÒNG NÀY
+% === SLIDE 4: PARAMETER ESTIMATION ===
+\begin{frame}{3. Parameter Estimation: The Probabilistic Turn}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{\textcolor{HCMUEBlue}{Max Likelihood (MLE)}}
+            \begin{itemize}
+                \item Maximize probability of data:
+                \[ \hat{\theta}_{MLE} \in \arg\max_{\theta} p(\mathcal{Y} | \mathcal{X}, \theta) \]
+                \item \textit{Insight:} With Gaussian noise, MLE $\equiv$ Least Squares.
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+             \textbf{\textcolor{HCMUEBlue}{Max A Posteriori (MAP)}}
+            \begin{itemize}
+                \item Incorporate \textbf{Prior} belief $p(\theta)$:
+                \[ \hat{\theta}_{MAP} \in \arg\max_{\theta} p(\mathcal{Y}|\mathcal{X}, \theta)\textcolor{HCMUERed}{p(\theta)} \]
+                \item \textit{Insight:} The Prior acts as a natural Regularizer.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+% --- Bắt đầu Phần 4 ---
+\section{Bayesian Inference \& Prediction} % <--- THÊM DÒNG NÀY
+% === SLIDE 5: BAYESIAN INFERENCE ===
+\begin{frame}{4. Bayesian Inference \& Prediction}
+    \begin{block}{Difference from MLE/MAP}
+        Instead of finding a single $\theta$ (point estimate), we compute the full \textbf{Posterior Distribution}: $p(\theta | \mathcal{D})$.
+    \end{block}
+
+    \vspace{0.5cm}
+    \textbf{Bayesian Prediction (Marginalization):}
+    \begin{equation*}
+        p(y_* | x_*, \mathcal{D}) = \int \underbrace{p(y_* | x_*, \theta)}_{\text{Prediction}} \cdot \underbrace{p(\theta | \mathcal{D})}_{\text{Uncertainty}} d\theta
+    \end{equation*}
+    
+    \vspace{0.2cm}
+    {\small \textit{*This propagates uncertainty from parameters to predictions.}}
+\end{frame}
+% --- Bắt đầu Phần 5 ---
+\section{Directed Graphical Models} % <--- THÊM DÒNG NÀY
+% === SLIDE 6: GRAPHICAL MODELS (TỐI ƯU HÓA CODE) ===
+\begin{frame}{5. Directed Graphical Models}
+    \begin{columns}
+        \begin{column}{0.4\textwidth}
+            \centering
+            % Dùng tikz-bayesnet để vẽ đẹp hơn
+            \begin{tikzpicture}
+                % Define nodes
+                \node[latent] (theta) {$\theta$}; % Latent variable (tham số)
+                \node[obs, below=of theta, xshift=1cm] (y) {$y_n$}; % Observed variable (nhãn)
+                \node[obs, left=of y] (x) {$x_n$}; % Observed variable (input)
+                
+                % Connect nodes
+                \edge {theta} {y} ;
+                \edge {x} {y} ;
+                
+                % Plate
+                \plate {plate1} {(x)(y)} {$N$}; % Plate bao quanh x và y
+            \end{tikzpicture}
+            \par \vspace{0.1cm}
+            {\small Figure: Plate Notation}
+        \end{column}
+        
+        \begin{column}{0.6\textwidth}
+            \textbf{Key Concepts:}
+            \begin{itemize}
+                \item \textbf{Nodes:} Random variables (Shaded = Observed).
+                \item \textbf{Edges:} Conditional dependencies.
+                \item \textbf{d-separation:}
+                \begin{itemize}
+                    \item A technique to determine conditional independence just by looking at the graph structure.
+                \end{itemize}
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+% --- Bắt đầu Phần 6 ---
+\section{Model Selection \& Illustration} % <--- THÊM DÒNG NÀY
+% === SLIDE 7: MODEL SELECTION ===
+\begin{frame}{6. Model Selection}
+    \textbf{Occam's Razor:} Prefer simpler models that fit the data well.
+    
+    \vspace{0.5cm}
+    \begin{block}{The Tool: Marginal Likelihood (Evidence)}
+        \[ p(\mathcal{Y}|\mathcal{X}) = \int p(\mathcal{Y}|\mathcal{X}, \theta)p(\theta)d\theta \]
+    \end{block}
+    
+    \begin{itemize}
+        \item Automatically penalizes complex models (models with spread-out parameters).
+        \item Use \textbf{Bayes Factors} to compare Model 1 vs Model 2.
+    \end{itemize}
+\end{frame}
+
+% === NEW SECTION: CODE ILLUSTRATION ===
+\section{Code Illustration}
+
+% SLIDE MINH HỌA 1: GIỚI THIỆU BÀI TOÁN
+\begin{frame}{Illustration: Polynomial Curve Fitting}
+    \begin{columns}[T]
+        \begin{column}{0.6\textwidth}
+             \textbf{Problem Setup:}
+             \begin{itemize}
+                 \item \textbf{\textcolor{HCMUEBlue}{Data:}} 10 noisy observations generated from a true sine wave function.
+                 \item \textbf{\textcolor{HCMUEBlue}{Model:}} A high-degree polynomial (Degree 9).
+                 \[ f(x, \boldsymbol{\theta}) = \theta_0 + \theta_1 x + \dots + \theta_9 x^9 \]
+                 \item \textbf{Goal:} See how MLE (no regularization) and MAP (with regularization) handle this complex model given limited data.
+             \end{itemize}
+        \end{column}
+        \begin{column}{0.38\textwidth}
+            \centering
+            \tikz{
+                \draw[->] (0,0) -- (4,0) node[right] {$x$};
+                \draw[->] (0,-1) -- (0,1) node[above] {$y$};
+                \draw[green!60!black, thick, dashed, domain=0.2:3.8, samples=50] plot (\x, {sin(2*\x r)});
+                \foreach \x/\y in {0.5/0.9, 1.1/0.2, 1.8/-0.8, 2.5/-0.1, 3.2/0.7}
+                    \fill[blue] (\x,\y) circle (2pt);
+            }
+            \vspace{0.2cm}
+            \small{\textit{Concept: Trying to fit a curve through noisy points.}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% === SLIDE MINH HỌA 2: ĐÃ SỬA LỖI TRÀN DÒNG 237 ===
+\begin{frame}{Illustration: MLE vs. MAP Results}
+    % SỬA:
+    % 1. Giảm height từ 0.6 xuống 0.55\textheight
+    % 2. Tăng lực kéo lên vspace{-0.4cm}
+    \begin{center}
+        \includegraphics[width=0.95\textwidth, height=0.55\textheight, keepaspectratio]{HCMUE/images/Diagram/illustration_comparison.png}
+    \end{center}
+
+    \vspace{-0.4cm} 
+    
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \small{\textbf{\textcolor{HCMUERed}{Left (MLE):}} Overfitting. The model "memorizes" the noise ($R_{emp} \to 0$).}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \centering
+            \small{\textbf{\textcolor{HCMUEBlue}{Right (MAP):}} Regularized. The Prior constrains parameters, leading to a smoother curve.}
+        \end{column}
+    \end{columns}
+\end{frame}
+% --- Bắt đầu Phần 7 ---
+\section{Conclusion} % <--- THÊM DÒNG NÀY
+% === SLIDE 8: CONCLUSION ===
+\begin{frame}{Conclusion: The Athlete Metaphor}
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{\textcolor{HCMUEBlue}{Machine Learning}} & \textbf{\textcolor{HCMUERed}{Athlete Training}} \\
+        \midrule
+        \textbf{Data} & Training exercises/drills \\
+        \textbf{Model} & Training methodology \\
+        \textbf{Learning ($\theta$)} & Adjusting intensity \& technique \\
+        \textbf{Regularization} & Preventing "robotic" memorization \\
+        \textbf{Model Selection} & Choosing strategy based on potential \\
+        \bottomrule
+    \end{tabular}
+    
+    \vspace{0.2cm}
+    \centering
+    \textit{\textcolor{HCMUEBlue}{Thank you for your attention!}}
+\end{frame}
+
+\end{document}

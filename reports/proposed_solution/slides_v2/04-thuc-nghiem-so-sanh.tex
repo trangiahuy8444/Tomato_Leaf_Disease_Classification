@@ -1,0 +1,54 @@
+% slides_v2/04-thuc-nghiem-so-sanh.tex — Thiết kế thực nghiệm, chỉ số đánh
+% giá, kế hoạch so sánh công bằng 3 mô hình
+%
+% v2 — Fix 5 (Giai đoạn 2.1): thay câu dễ gây hiểu nhầm "Tập test dùng
+% đúng một lần cho đánh giá cuối cùng" bằng nguyên tắc chính xác hơn về
+% việc test không được dùng để điều chỉnh bất kỳ lựa chọn nào trong quá
+% trình huấn luyện.
+
+\begin{frame}{Thiết kế thực nghiệm \& chỉ số đánh giá}
+  \footnotesize
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Thiết kế thực nghiệm}
+      \begin{itemize}
+        \item Chia phân tầng: Train 70\% / Val 15\% / Test 15\%
+        \item 3 seed cố định: 42, 123, 2026
+        \item Callback: ModelCheckpoint, EarlyStopping,
+          ReduceLROnPlateau, CSVLogger, TerminateOnNaN
+        \item Huấn luyện/fine-tuning chạy trên \textbf{Google Colab}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Chỉ số đánh giá}
+      \begin{itemize}
+        \item Accuracy, Macro/Weighted F1
+        \item Precision/Recall/F1 theo từng lớp
+        \item Confusion Matrix
+        \item Số tham số, dung lượng model
+        \item Thời gian huấn luyện, độ trễ inference
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Kế hoạch so sánh công bằng 3 mô hình}
+  \footnotesize
+  Custom CNN, MobileNetV2, EfficientNetB0 dùng \textbf{chung}:
+  \begin{itemize}
+    \item Manifest train/val/test, cách mã hoá nhãn
+    \item Augmentation policy (chỉ tập huấn luyện), batch size, 3 seed
+    \item Tiêu chí chọn checkpoint theo \textbf{tập xác thực}
+      (validation) --- \textbf{không} theo tập kiểm tra (test)
+    \item Tập kiểm tra (test set) \textbf{không} dùng để điều chỉnh kiến
+      trúc, siêu tham số, augmentation, số epoch hoặc chọn checkpoint;
+      với mỗi seed, test chỉ được đánh giá sau khi toàn bộ quy trình
+      huấn luyện và checkpoint đã được cố định dựa trên tập huấn
+      luyện/tập xác thực
+  \end{itemize}
+  \vspace{0.4em}
+  \begin{block}{Notebook \texttt{04\_model\_comparison.ipynb}}
+    Chỉ đọc lại artifact thật từ 3 notebook huấn luyện, tổng hợp
+    mean $\pm$ std qua 3 seed --- \textbf{không huấn luyện lại}.
+  \end{block}
+\end{frame}

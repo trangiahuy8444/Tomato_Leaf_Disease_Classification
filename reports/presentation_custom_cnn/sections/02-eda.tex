@@ -1,0 +1,149 @@
+\section{Khám phá dữ liệu (EDA)}
+
+\begin{frame}{Tổng quan dataset}
+    \small
+    \textbf{Nguồn:} Kaggle \texttt{kaustubhb999/tomatoleaf}
+
+    \vspace{0.3em}
+    \begin{center}
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{lr}
+            \toprule
+            \textbf{Chỉ số} & \textbf{Giá trị} \\
+            \midrule
+            Ảnh ban đầu & 11\,000 \\
+            Ảnh hỏng (corrupt) & 0 \\
+            Loại trước khi chia (trùng lặp) & 147 \\
+            \textbf{Dùng để train/val/test} & \textbf{10\,853} \\
+            Số lớp bệnh + khỏe & 10 \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+
+    \vspace{0.2em}
+    \footnotesize
+    Ảnh gốc 256$\times$256; khi huấn luyện resize về 224$\times$224.
+\end{frame}
+
+\begin{frame}{EDA là gì? Quy trình 7 bước}
+    \small
+    \textbf{EDA} (Exploratory Data Analysis) = khám phá \& làm sạch dữ liệu \textbf{trước} khi train model.
+
+    \vspace{0.3em}
+    \begin{enumerate}
+        \setlength{\itemsep}{0.15em}
+        \item \textbf{Kiểm kê} toàn bộ ảnh trong dataset
+        \item \textbf{Loại ảnh hỏng}
+        \item \textbf{Phát hiện ảnh trùng y hệt}
+        \item \textbf{Nhóm ảnh cùng nguồn} (\textit{source group})
+        \item \textbf{Chọn 1 ảnh đại diện}/nhóm, bỏ bản sao dư
+        \item \textbf{Chia train / val / test} theo \textit{nhóm}, không theo từng ảnh
+        \item \textbf{Kiểm tra lại} --- không có nhóm nào xuyên 2 tập
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Bước 3--4: Trùng lặp \& source group}
+    \small
+    \begin{block}{Ảnh trùng y hệt (exact duplicate)}
+        So sánh ``vân tay'' file (SHA256). Tìm thấy \textbf{135 nhóm}, 0 xung đột nhãn.
+    \end{block}
+
+    \vspace{0.2em}
+    \begin{block}{Source group --- tại sao cần?}
+        Nhiều ảnh là \textbf{biến thể augment} của cùng ảnh gốc (lật, xoay\ldots) \\
+        $\rightarrow$ tên file giống nhau $\rightarrow$ gom thành 1 \textbf{source group} \\
+        $\rightarrow$ \textbf{9\,828} nhóm; \textbf{661} nhóm có $>$1 ảnh
+    \end{block}
+
+    \vspace{0.2em}
+    \footnotesize
+    \textit{Ví dụ:} cùng 1 lá chụp 4 lần (gốc + 3 augment) = 1 nhóm, không được tách ra train và test.
+\end{frame}
+
+\begin{frame}{Bước 5--6: Loại 147 ảnh \& chia dữ liệu}
+    \small
+    \textbf{Bước 5:} Mỗi nhóm trùng lặp giữ \textbf{1 ảnh đại diện}, bỏ phần còn lại \\
+    $\rightarrow$ loại \textbf{147 ảnh} trước khi chia.
+
+    \vspace{0.3em}
+    \textbf{Bước 6:} Chia theo \textbf{source group} (không tách nhóm):
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Tỉ lệ mục tiêu: \textbf{70\%} train · \textbf{15\%} val · \textbf{15\%} test
+        \item Seed cố định \textbf{42} (tái lập được)
+        \item Cân bằng từng lớp bệnh (stratified)
+    \end{itemize}
+
+    % \vspace{0.2em}
+    % \begin{alertblock}{Lỗi v2 đã sửa}
+        % Trước đây chia theo từng ảnh $\rightarrow$ augment cùng gốc lọt cả train lẫn test (\textit{leakage}).
+    % \end{alertblock}
+\end{frame}
+
+\begin{frame}{Bước 7: Kết quả chia \& kiểm tra}
+    \small
+    \begin{center}
+        \renewcommand{\arraystretch}{1.15}
+        \begin{tabular}{lrrr}
+            \toprule
+            \textbf{Tập} & \textbf{Ảnh} & \textbf{Nhóm nguồn} & \textbf{Tỉ lệ} \\
+            \midrule
+            Train & 7\,596 & 6\,862 & 70.0\% \\
+            Val   & 1\,628 & 1\,479 & 15.0\% \\
+            Test  & 1\,629 & 1\,481 & 15.0\% \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+
+    \vspace{0.3em}
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Kiểm tra split: \textbf{PASS}
+        \item Kiểm tra source group: \textbf{PASS}
+        \item \textbf{0} nhóm nguồn xuyên giữa train/val/test
+    \end{itemize}
+
+    \footnotesize
+    3 file manifest đã \textbf{đóng băng} --- notebook train chỉ đọc, không chia lại.
+\end{frame}
+
+\begin{frame}{EDA: Phân bố lớp (tập train)}
+    \small
+    Trước chia: mỗi lớp \textbf{1\,100} ảnh (cân bằng). Sau chia, train hơi lệch (692--770).
+
+    \vspace{0.2em}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \renewcommand{\arraystretch}{1.05}
+            \begin{tabular}{lr}
+                \toprule
+                \textbf{Lớp} & \textbf{Train} \\
+                \midrule
+                Bacterial spot & 770 \\
+                Early blight & 764 \\
+                Late blight & 768 \\
+                Leaf Mold & 761 \\
+                Septoria & 768 \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \renewcommand{\arraystretch}{1.05}
+            \begin{tabular}{lr}
+                \toprule
+                \textbf{Lớp} & \textbf{Train} \\
+                \midrule
+                Spider mites & 768 \\
+                Target Spot & 770 \\
+                TYLCV & 770 \\
+                Mosaic virus & \textcolor{HCMUERed}{692} \\
+                Healthy & 765 \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.2em}
+    \footnotesize Min/max $\approx$ 1.11$\times$ --- không dùng class weighting (theo protocol).
+\end{frame}

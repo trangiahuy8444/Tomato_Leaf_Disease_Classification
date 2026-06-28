@@ -1,0 +1,96 @@
+\section{Kiến trúc \& pipeline}
+
+\begin{frame}{Custom CNN --- khái niệm cơ bản}
+    \small
+    \textbf{CNN} (Convolutional Neural Network): mạng nơ-ron học \textbf{đặc trưng hình ảnh} qua các lớp lọc (convolution).
+
+    \vspace{0.3em}
+    \begin{itemize}
+        \setlength{\itemsep}{0.12em}
+        \item \textbf{From scratch:} không dùng trọng số sẵn từ ImageNet
+        \item \textbf{Conv block:} trích đặc trưng (cạnh, vết bệnh\ldots)
+        \item \textbf{MaxPool:} thu nhỏ ảnh đặc trưng, giảm tính toán
+        \item \textbf{Dense + Softmax:} chọn 1 trong 10 lớp (xác suất)
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Kiến trúc Custom CNN}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \footnotesize
+            \texttt{Input [0--255]} \\
+            $\downarrow$ Rescaling ($\div 255$) \\
+            $\downarrow$ Block 1: Conv 32 $\rightarrow$ BN $\rightarrow$ ReLU $\rightarrow$ Pool \\
+            $\downarrow$ Block 2: Conv 64 $\rightarrow$ \ldots \\
+            $\downarrow$ Block 3: Conv 128 $\rightarrow$ \ldots \\
+            $\downarrow$ Block 4: Conv 256 $\rightarrow$ \ldots \\
+            $\downarrow$ GlobalAveragePooling \\
+            $\downarrow$ Dense(256) $\rightarrow$ Dropout(0.4) \\
+            $\downarrow$ Softmax(10 lớp)
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \footnotesize
+            \renewcommand{\arraystretch}{1.1}
+            \begin{tabular}{lr}
+                \toprule
+                \textbf{Thông số} & \textbf{Giá trị} \\
+                \midrule
+                Tổng tham số & 459\,722 \\
+                Trainable & 458\,250 \\
+                Pretrained & Không \\
+                Checkpoint & $\sim$5.35 MB \\
+                Input & 224$\times$224 \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Pipeline huấn luyện}
+    \small
+    \begin{enumerate}
+        \setlength{\itemsep}{0.15em}
+        \item Đọc manifest đã đóng băng, kiểm tra SHA256
+        \item Load ảnh, resize 224$\times$224
+        \item \textbf{Train:} thêm augment (lật, xoay nhẹ\ldots)
+        \item \textbf{Val/Test:} không augment
+        \item Huấn luyện Adam (lr = 0.001), batch 32
+        \item Dừng sớm nếu val\_loss không cải thiện 10 epoch
+        \item Lưu checkpoint tốt nhất $\rightarrow$ predict test \textbf{1 lần}
+    \end{enumerate}
+
+    \vspace{0.2em}
+    \footnotesize
+    \textbf{Augment (chỉ train):} flip · rotation $\pm$10$^\circ$ · dịch chuyển $\pm$5\% · zoom $\pm$10\%
+\end{frame}
+
+\begin{frame}{Cấu hình \& đánh giá}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Full mode (chưa chạy)}
+            \footnotesize
+            \begin{itemize}
+                \setlength{\itemsep}{0.08em}
+                \item Max 80 epoch, 3 seed: 42, 123, 2026
+                \item Early stopping: patience 10
+                \item Không class weighting
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Đánh giá 2 mức}
+            \footnotesize
+            \begin{itemize}
+                \setlength{\itemsep}{0.08em}
+                \item \textbf{Image-level:} từng ảnh test
+                \item \textbf{Source-group-level:} gom theo nhóm nguồn
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.3em}
+    \begin{alertblock}{Nguyên tắc}
+        Chọn model theo \texttt{val\_loss} --- \textbf{không} nhìn test để chọn.
+    \end{alertblock}
+\end{frame}

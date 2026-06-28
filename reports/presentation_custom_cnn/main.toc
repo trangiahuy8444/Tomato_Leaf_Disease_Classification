@@ -1,0 +1,5 @@
+\xpg@aux {}{vietnamese}
+\beamer@sectionintoc {1}{Bài toán \& giải pháp}{3}{0}{1}
+\beamer@sectionintoc {2}{Khám phá dữ liệu (EDA)}{5}{0}{2}
+\beamer@sectionintoc {3}{Kiến trúc \& pipeline}{11}{0}{3}
+\beamer@sectionintoc {4}{Kỳ vọng \& bước tiếp theo}{15}{0}{4}

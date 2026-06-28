@@ -1,0 +1,45 @@
+\section{Kỳ vọng \& bước tiếp theo}
+
+\begin{frame}{Huấn luyện: thực hiện sau}
+    \begin{alertblock}{Trạng thái hiện tại}
+        Nhóm \textbf{chưa huấn luyện} mô hình. Báo cáo hôm nay dừng ở EDA, kiến trúc và pipeline đã thiết kế.
+    \end{alertblock}
+
+    \vspace{0.3em}
+    \textbf{Kế hoạch huấn luyện (sau báo cáo):}
+    \begin{enumerate}
+        \item Chạy notebook \texttt{01\_custom\_cnn\_v1\_3.ipynb} trên Colab GPU
+        \item \texttt{RUN\_MODE="full"} với 3 seed: 42, 123, 2026
+        \item Đánh giá test (image-level + source-group-level)
+        \item So sánh với MobileNetV2 và EfficientNetB0
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Kỳ vọng \& rủi ro đã kiểm soát}
+    \textbf{Kỳ vọng:}
+    \begin{itemize}
+        \item Custom CNN có thể học pattern bệnh lá trên 10 lớp
+        \item Transfer learning \textit{có thể} vượt baseline --- cần chạy thực nghiệm
+    \end{itemize}
+
+    \vspace{0.3em}
+    \textbf{Rủi ro đã xử lý trước khi train:}
+    \begin{itemize}
+        \item Leakage augment $\rightarrow$ split theo source group (PASS)
+        \item Overfitting $\rightarrow$ augmentation + dropout 0.4 + early stopping
+        \item Biến thể correlated $\rightarrow$ đánh giá thêm ở mức source group
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Kết luận}
+    \begin{enumerate}
+        \item \textbf{EDA} hoàn tất: 10\,853 ảnh, split group-aware, không leakage
+        \item \textbf{Custom CNN} (459\,722 tham số) --- kiến trúc baseline from-scratch
+        \item \textbf{Pipeline} huấn luyện đã thiết kế và ghi trong protocol
+        \item \textbf{Huấn luyện \& kết quả} --- thực hiện ở giai đoạn tiếp theo
+    \end{enumerate}
+
+    \vspace{0.5em}
+    \centering
+    \BreeSerifFont\Large\textcolor{HCMUEBlue}{Cảm ơn Thầy và các bạn!}
+\end{frame}

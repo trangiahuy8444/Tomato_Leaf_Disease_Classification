@@ -1,0 +1,49 @@
+% slides_v2/03-giai-phap-de-xuat.tex — Vì sao EfficientNetB0 & Pipeline đề
+% xuất
+%
+% v2 — Fix 1 (Giai đoạn 2.1): thay toàn bộ \cite{...} (in ra dạng dài/lỗi
+% như "[Tan and Le(2019)]" vì v1 thiếu natbib) bằng macro trích dẫn ngắn,
+% cố định \citeTanLe / \citeKeras / \citePanYang / \citeTF (định nghĩa ở
+% preamble_v2.tex). Thông tin nguồn đầy đủ chuyển sang slide phụ lục.
+
+\begin{frame}{Vì sao chọn EfficientNetB0 làm giải pháp đề xuất chính?}
+  \begin{enumerate}
+    \item \textbf{Compound scaling}: cân bằng đồng thời độ sâu (depth),
+      độ rộng (width), độ phân giải ảnh (resolution) --- thay vì chỉ tăng
+      một chiều như nhiều CNN trước đó, theo \citeTanLe.
+    \item Đạt độ chính xác cạnh tranh trên ImageNet với \textbf{số tham
+      số/FLOPS thấp hơn} nhiều kiến trúc trước, theo \citeTanLe.
+    \item Có sẵn dạng pretrained trong Keras Applications --- \citeKeras\
+      --- $\rightarrow$ áp dụng Transfer Learning trực tiếp.
+  \end{enumerate}
+  \vspace{0.4em}
+  \begin{alertblock}{Lưu ý quan trọng}
+    EfficientNetB0 là giải pháp đề xuất \textbf{chính}, nhưng
+    \textbf{không} được tuyên bố là tốt nhất trước khi có kết quả thực
+    nghiệm thật so với Custom CNN và MobileNetV2.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Pipeline đề xuất}
+  \centering
+  \footnotesize
+  Ảnh đầu vào $\rightarrow$ Tiền xử lý $\rightarrow$
+  \textbf{Data Augmentation} (chỉ tập train) $\rightarrow$
+  Backbone EfficientNetB0 (pretrained ImageNet) \\[0.3em]
+  $\downarrow$ \\[0.3em]
+  \textbf{Feature extraction} (đóng băng backbone, học classification
+  head) \\[0.3em]
+  $\downarrow$ \\[0.3em]
+  \textbf{Fine-tuning} (mở một phần lớp cuối backbone, learning rate nhỏ)
+  \\[0.3em]
+  $\downarrow$ \\[0.3em]
+  Classification head $\rightarrow$ Softmax $\rightarrow$ Dự đoán lớp bệnh
+
+  \vspace{0.6em}
+  \normalsize
+  \begin{block}{Vì sao Transfer Learning?}
+    Dataset có quy mô nhỏ hơn ImageNet nhiều $\rightarrow$ huấn luyện từ
+    đầu (from scratch) dễ overfitting; tái sử dụng đặc trưng đã học từ
+    ImageNet giúp giảm rủi ro này, theo \citePanYang\ và \citeTF.
+  \end{block}
+\end{frame}

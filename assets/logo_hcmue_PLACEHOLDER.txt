@@ -1,0 +1,10 @@
+PLACEHOLDER — chưa có file logo thật.
+
+Khi có file logo chính thức của Trường Đại học Sư phạm Thành phố Hồ Chí
+Minh, hãy lưu nó tại:
+
+    assets/logo_hcmue.png
+
+và xem hướng dẫn chi tiết tại assets/README.md.
+
+File .txt này có thể bị xóa sau khi logo_hcmue.png thật được thêm vào.

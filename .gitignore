@@ -1,0 +1,40 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Secrets — never commit
+kaggle.json
+.env
+*.pem
+
+# Large training outputs (recreated on GPU machine)
+colab_artifacts/custom_cnn/
+colab_artifacts/mobilenetv2/
+colab_artifacts/efficientnetb0/
+colab_artifacts/comparison/
+colab_artifacts/inference/
+colab_artifacts/manifests/
+
+# Archives and model weights
+*.zip
+*.keras
+*.h5
+*.ckpt
+*.pb
+
+# Dataset (download separately via Kaggle — too large for Git)
+raw_dataset/
+
+# Local scratch
+*.log
+tmp/

@@ -1,0 +1,55 @@
+% proposed_solution_slides_v2.tex
+% FALLBACK STYLE — chưa có BEAMER_SOP.md/colors.tex/math-macros.tex gốc của
+% người dùng (xem ../../00_governance/DECISION_LOG.md, mục 2026-06-21).
+% Cấu trúc theo skill latex-beamer-generator: main file này + preamble_v2.tex
+% + slides_v2/*.tex. Biên dịch: xelatex -> xelatex (không cần bibtex: phần
+% trích dẫn trong nội dung slide dùng macro cố định ở preamble_v2.tex, slide
+% phụ lục tài liệu tham khảo viết tay --- xem slides_v2/07).
+%
+% PHIÊN BẢN v2 (Giai đoạn 2.1 — hiệu đính, KHÔNG ghi đè
+% proposed_solution_slides.tex gốc):
+%   Fix 1: citation ngắn, không lỗi/dài dòng trên slide (macro \citeXxx).
+%   Fix 2: tài liệu tham khảo chuyển thành 1 slide PHỤ LỤC sau \appendix,
+%          không tính vào tổng số slide chính ở footline.
+%   Fix 4: bỏ khẳng định tuyệt đối "Custom CNN ít tham số nhất".
+%   Fix 5: sửa câu "test dùng đúng một lần" thành nguyên tắc chính xác hơn.
+%   Fix 6: chuẩn hoá thuật ngữ tập huấn luyện/xác thực/kiểm tra.
+%   Xem CHANGELOG.md (mục Giai đoạn 2.1) để biết đầy đủ danh sách thay đổi.
+%
+% ~9:30–10:00 phút nói cho slide CHÍNH (không gồm slide phụ lục tài liệu
+% tham khảo). Xem presentation_script_v2.md để biết script lời nói.
+
+\documentclass[12pt,aspectratio=169]{beamer}
+
+\input{preamble_v2.tex}
+
+\title{Đề xuất giải pháp nhận diện bệnh lá cà chua sử dụng EfficientNetB0\\
+  \large kết hợp tăng cường dữ liệu, học chuyển giao và tinh chỉnh mô hình}
+\subtitle{Nhận diện bệnh lá cà chua bằng học sâu: So sánh Custom CNN,
+  MobileNetV2 và EfficientNetB0}
+\author{Nhóm 2 --- KHMT836019 Đỗ Minh Khánh Ngân, KHMT830612 Trần Gia Huy,
+  KHMT830626 Nguyễn Tấn Phát}
+\institute{Trường Đại học Sư phạm Thành phố Hồ Chí Minh --- Khoa Công nghệ
+  Thông tin\\ Môn Deep Learning, Học kỳ 3 --- GVHD: TS. Lê Thanh Tùng}
+\date{Thứ Bảy, 27/06/2026}
+
+\begin{document}
+
+\begin{frame}
+  \IfFileExists{../../assets/logo_hcmue.png}{%
+    \begin{center}
+      \includegraphics[width=2cm]{../../assets/logo_hcmue.png}
+    \end{center}
+  }{}
+  \titlepage
+\end{frame}
+
+\input{slides_v2/01-mo-dau.tex}
+\input{slides_v2/02-bai-toan-dataset.tex}
+\input{slides_v2/03-giai-phap-de-xuat.tex}
+\input{slides_v2/04-thuc-nghiem-so-sanh.tex}
+\input{slides_v2/05-ky-vong-rui-ro.tex}
+\input{slides_v2/06-ket-luan.tex}
+\input{slides_v2/07-phu-luc-tham-khao.tex}
+
+\end{document}

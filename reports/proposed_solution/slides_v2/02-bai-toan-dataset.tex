@@ -1,0 +1,43 @@
+% slides_v2/02-bai-toan-dataset.tex — Phát biểu bài toán, dataset, khó khăn
+% v2 — không có hiệu chỉnh nội dung nào áp dụng cho file này trong Giai
+% đoạn 2.1 (Phần A); copy nguyên trạng từ slides/02-bai-toan-dataset.tex
+% sang slides_v2/ để toàn bộ bộ slide v2 dùng chung một bộ input nhất quán.
+
+\begin{frame}{Bài toán: phân loại ảnh lá cà chua đa lớp}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \textbf{Đầu vào:} một ảnh lá cà chua đơn lẻ\\[0.3em]
+      \textbf{Đầu ra:} tên lớp bệnh (hoặc lá khỏe mạnh)
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{KHÔNG bao gồm} (giai đoạn hiện tại):
+      \begin{itemize}\footnotesize
+        \item Object Detection / YOLO
+        \item Image Segmentation
+        \item Phát hiện nhiều lá / khoanh vùng tổn thương
+        \item Ứng dụng web/mobile hoàn chỉnh
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{block}{Dataset dự kiến}
+    \footnotesize
+    \emph{Tomato Leaf Disease Detection} --- Kaggle (kaustubhb999),
+    nhiều lớp bệnh phổ biến + lá khỏe mạnh. Số lớp/số ảnh chính xác sẽ
+    được \textbf{xác minh trên Colab} trong \texttt{00\_dataset\_eda.ipynb}
+    --- chưa giả định trước.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Khó khăn của bài toán}
+  \begin{itemize}
+    \item Một số bệnh lá có biểu hiện trực quan \textbf{giống nhau} ở
+      giai đoạn đầu $\rightarrow$ dễ nhầm lẫn.
+    \item Khả năng \textbf{mất cân bằng lớp} (class imbalance) giữa các
+      loại bệnh --- cần xác minh và xử lý đúng cách.
+    \item Nguy cơ \textbf{rò rỉ dữ liệu} (data leakage) nếu ảnh gần trùng
+      nhau bị chia vào cả train và test.
+    \item Ảnh dataset thường chụp trong điều kiện kiểm soát $\rightarrow$
+      có thể chưa đại diện cho ảnh đồng ruộng thực tế.
+  \end{itemize}
+\end{frame}

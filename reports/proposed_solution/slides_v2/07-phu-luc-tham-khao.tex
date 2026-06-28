@@ -1,0 +1,63 @@
+% slides_v2/07-phu-luc-tham-khao.tex — Phụ lục: Tài liệu tham khảo
+%
+% v2 — Fix 2 (Giai đoạn 2.1):
+%   1. \appendix đặt TRƯỚC frame này $\Rightarrow$ frame này và mọi frame
+%      sau đó bị loại khỏi \inserttotalframenumber. Với footline template
+%      [frame number] (xem preamble_v2.tex), số trang hiển thị dạng
+%      "n / N" trong đó N = tổng số slide CHÍNH (không gồm phụ lục) $-$
+%      khắc phục việc footer cũ ngụ ý phải trình bày hết slide phụ lục
+%      trong 10 phút.
+%   2. Gộp tài liệu tham khảo vào DUY NHẤT 1 slide phụ lục (2 cột,
+%      \scriptsize), thay vì 3 slide allowframebreaks như bản v1. Chỉ liệt
+%      kê 6 nguồn thực sự được trích trong nội dung slide v2 (không liệt
+%      kê toàn bộ 8 entry trong references_v2.bib, vì 2 entry còn lại
+%      --- ioffe2015batchnorm, srivastava2014dropout --- không được trích
+%      dẫn trực tiếp trong slide, chỉ dùng trong báo cáo đầy đủ).
+%   3. Không dùng \bibliography{} ở đây (tránh phụ thuộc lại vào
+%      natbib/.bst cho phần này) --- liệt kê tay, khớp chính xác với
+%      references_v2.bib.
+
+\appendix
+
+\begin{frame}{Phụ lục: Tài liệu tham khảo}
+  \scriptsize
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \textbf{Matić, S. (2021).}
+      A Review of the Most Common and Economically Important Diseases
+      That Undermine the Cultivation of Tomato Crop in the Mediterranean
+      Basin. \emph{Agronomy}, 11(11), 2188.
+      \url{https://doi.org/10.3390/agronomy11112188}
+
+      \vspace{0.6em}
+      \textbf{Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., \&
+      Chen, L.-C. (2018).}
+      MobileNetV2: Inverted Residuals and Linear Bottlenecks.
+      \emph{CVPR 2018}.
+
+      \vspace{0.6em}
+      \textbf{Tan, M., \& Le, Q. (2019).}
+      EfficientNet: Rethinking Model Scaling for Convolutional Neural
+      Networks. \emph{ICML 2019}.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Pan, S. J., \& Yang, Q. (2010).}
+      A Survey on Transfer Learning. \emph{IEEE Transactions on
+      Knowledge and Data Engineering}, 22(10), 1345--1359.
+
+      \vspace{0.6em}
+      \textbf{TensorFlow (2024).}
+      Transfer learning and fine-tuning.
+      \url{https://www.tensorflow.org/tutorials/images/transfer_learning}
+
+      \vspace{0.6em}
+      \textbf{Keras (2024).}
+      Keras Applications.
+      \url{https://keras.io/api/applications/}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \tiny Danh sách đầy đủ (gồm các nguồn chỉ dùng trong báo cáo, không
+  trích trực tiếp trên slide) xem \texttt{references\_v2.bib} và báo cáo
+  \texttt{proposed\_solution\_report\_v2.pdf}.
+\end{frame}
