@@ -1,8 +1,55 @@
 # PROJECT_STATUS.md
 
-> Cập nhật lần cuối: 2026-06-26
+> Cập nhật lần cuối: 2026-07-11
 
-## Trạng thái tổng quan
+---
+
+## Computer Vision Track (Phase CV-3C — 2026-07-11)
+
+| Status key | Value | Evidence |
+|---|---|---|
+| `CANONICAL_EDA_READY` | ✅ **READY** | run `v3_1_1_20260626T064606Z` |
+| `CUSTOM_CNN_SMOKE_STATUS` | ✅ **PASS** (v1.3) | 3/3 seeds 2026-06-27 |
+| `TRANSFER_SMOKE_STATUS` | ✅ **PASS** (v1.3) | MobileNetV2 + EfficientNetB0 3/3 seeds |
+| `PIPELINE_TECHNICAL_READINESS` | ✅ **READY_FOR_FULL_TRAINING** | Smoke v1.3 verified |
+| `PLATFORM_PORTABILITY` | ✅ **PATCHED** (CV-3C) | `platform_config.py`; NB01–03 Kaggle/Colab paths |
+| `EXECUTION_CONTROL` | ✅ **UNIFIED** (CV-3C) | `SEEDS_TO_RUN` on NB01–03 |
+| `KAGGLE_PREFLIGHT` | ⏳ **IMPLEMENTED_NOT_EXECUTED** | `00_kaggle_preflight_cv3c.ipynb` — K0–K4 pending operator |
+| `CUSTOM_CNN_FULL_STATUS` | ⏳ **NOT_STARTED** | No `*_full_*` run directories |
+| `TRANSFER_FULL_STATUS` | ⏳ **NOT_STARTED** | No TL full-mode runs |
+
+**Scientific results:** `CHƯA CÓ KẾT QUẢ THỰC NGHIỆM — KHÔNG ĐƯỢC ĐIỀN SỐ LIỆU GIẢ.`
+
+**CV-3C verdict:** `CV3C_COMPLETE_WITH_PREFLIGHT_PENDING`
+
+**Next operator action:** Run Kaggle preflight K0–K4; return `kaggle_preflight_report.json` for review. Do not start C01 until reviewed.
+
+---
+
+## Computer Vision Track (Phase CV-1 — 2026-07-10)
+
+Scope freeze: `00_governance/CV_PROJECT_SCOPE.md`
+
+| Status key | Value | Evidence |
+|---|---|---|
+| `CANONICAL_EDA_READY` | ✅ **READY** | `CANONICAL_EDA_RUN.md` — run `v3_1_1_20260626T064606Z`, `CANONICAL_FOR_TRAINING` |
+| `CUSTOM_CNN_SMOKE_STATUS` | ✅ **PASS** (v1.3) | 3/3 seeds completed 2026-06-27; `SMOKE_V1_3_EVIDENCE_AUDIT_CV1.md` |
+| `TRANSFER_SMOKE_STATUS` | ✅ **PASS** (v1.3) | MobileNetV2 3/3 + EfficientNetB0 3/3 seeds 2026-06-27; same audit |
+| `PIPELINE_TECHNICAL_READINESS` | ✅ **READY_FOR_FULL_TRAINING** | Smoke v1.3 bundle verified on disk 2026-07-10 |
+| `CUSTOM_CNN_FULL_STATUS` | ⏳ **NOT_STARTED** | No `*_full_*` run directories |
+| `TRANSFER_FULL_STATUS` | ⏳ **NOT_STARTED** | No TL full-mode runs |
+| `MIDTERM_ANALYSIS_STATUS` | ⏳ **NOT_STARTED** | Requires Custom CNN full artifacts |
+| `FINAL_COMPARISON_STATUS` | ⏳ **NOT_STARTED** | Requires all full runs + `04_model_comparison.ipynb` |
+
+**Scientific results:** `CHƯA CÓ KẾT QUẢ THỰC NGHIỆM — KHÔNG ĐƯỢC ĐIỀN SỐ LIỆU GIẢ.`
+
+Smoke v1.3 = technical validation only (`NOT_FOR_REPORTING`). Not scientific results.
+
+**Next phase:** CV-2 — Custom CNN Pre-Full Readiness Gate (plan in `CV_PROJECT_SCOPE.md` §6).
+
+---
+
+## Trạng thái tổng quan (Deep Learning — historical)
 
 | Giai đoạn | Trạng thái |
 |---|---|
@@ -11,7 +58,7 @@
 | 2 — Báo cáo đề xuất (hạn 27/06/2026) | ✅ Hoàn tất (2026-06-21) — đã compile, xem `reports/proposed_solution/README.md` |
 | 2.1 — Hiệu đính bộ báo cáo đề xuất (_v2) | ✅ Hoàn tất (2026-06-21) — 7 fix, file `_v2`, v1 giữ nguyên |
 | 3A — Notebook 00 EDA | ✅ v2 hoàn tất bugfix runtime (2026-06-21/22); ❌ manifest v2 **INVALID_FOR_TRAINING** (audit 2026-06-22); ✅ `00_dataset_eda_v3.ipynb` + `COLAB_RUN_GUIDE_v3.md` hoàn tất (2026-06-23); ✅ `00_dataset_eda_v3_1.ipynb` + `COLAB_RUN_GUIDE_v3_1.md` + kiểm toán Cursor (2026-06-26, chưa chạy Colab) — xem dưới |
-| 3B — Notebook 01–03 + shared modules (huấn luyện) | ✅ v1_3 ready (2026-06-26) — **READY_FOR SHORT TRANSFER SMOKE VERIFICATION** |
+| 3B — Notebook 01–03 + shared modules (huấn luyện) | ✅ v1_3 smoke PASS (2026-06-27) — **READY_FOR_FULL_TRAINING** (technical); see CV Track above |
 | 4 — STOP CONDITION (chờ Colab smoke + full run) | ⏳ Chưa tới |
 | 5 — Nhập & kiểm tra artifact thật | ⏳ Chưa tới |
 | 6 — Báo cáo cuối kỳ 15–20 trang | ⏳ Chưa tới |
@@ -139,7 +186,10 @@ Canonical EDA run verified and registered. Training implementation complete.
 
 ## Phase 3B.3 — Pre-full protocol patch (2026-06-26)
 
-**Trạng thái:** `READY_FOR SHORT TRANSFER SMOKE VERIFICATION`
+**Trạng thái (cập nhật CV-1, 2026-07-10):** `READY_FOR_FULL_TRAINING` (technical gate).
+Smoke v1.3 verified: `SMOKE_V1_3_EVIDENCE_AUDIT_CV1.md`.
+
+**Trạng thái gốc (2026-06-26):** `READY_FOR SHORT TRANSFER SMOKE VERIFICATION`
 
 Audit bundle `phase3b_smoke_v1_2_artifacts_20260626T163910Z.zip` (SHA256 verified):
 Issues A–C PASS, smoke pipeline PASS, FULL TRAINING HOLD (Issues D–E). Fixes in v1_3:
@@ -198,3 +248,7 @@ thật cho đến khi Giai đoạn 5 hoàn tất. Xem `00_governance/RESULT_REGI
 * `00_governance/CANONICAL_EDA_RUN.md` — canonical EDA run record (Phase 3B.0).
 * `00_governance/TRAINING_PROTOCOL_v1.md` — training protocol (Phase 3B.0).
 * `00_governance/EVALUATION_PROTOCOL_v1.md` — evaluation protocol (Phase 3B.0).
+* `00_governance/CV_PROJECT_SCOPE.md` — Computer Vision scope freeze (CV-1).
+* `00_governance/SMOKE_V1_3_EVIDENCE_AUDIT_CV1.md` — smoke v1.3 evidence audit (CV-1).
+* `00_governance/PROTOCOL_IMPLEMENTATION_RECONCILIATION_CV1.md` — protocol vs code (CV-1).
+* `00_governance/ARTIFACT_SCHEMA_v1_3.md` — per-run artifact layout (CV-1).

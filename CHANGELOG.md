@@ -393,3 +393,47 @@ thuật đầy đủ: `00_governance/DECISION_LOG.md` (mục 2026-06-24).
 * Updated `src/training_utils.py`, `src/model_builders.py`, `src/artifact_utils.py`;
   clarified checkpoint policy in `TRAINING_PROTOCOL_v1.md` §8/§11.
 * Status: READY_FOR SHORT TRANSFER SMOKE VERIFICATION. Full training NOT STARTED.
+
+## 2026-07-10 — Phase CV-1: Computer Vision scope freeze & governance reconciliation
+
+* Created `00_governance/CV_PROJECT_SCOPE.md` — midterm/final scope freeze, canonical
+  asset registry, prohibited assets, CV-2 gate plan.
+* Created `00_governance/ARTIFACT_SCHEMA_v1_3.md` — per-run directory layout;
+  `ARTIFACT_SCHEMA.md` retained as historical with pointer to v1_3.
+* Created `00_governance/PROTOCOL_IMPLEMENTATION_RECONCILIATION_CV1.md` — TL head
+  documentation drift; NOT a scientific blocker (Option A amendment).
+* Created `00_governance/SMOKE_V1_3_EVIDENCE_AUDIT_CV1.md` — filesystem evidence audit;
+  9/9 smoke runs PASS; `READY_FOR_FULL_TRAINING` (technical readiness only).
+* Updated `PROJECT_STATUS.md` — Computer Vision track with granular statuses.
+* Updated `RESULT_REGISTRY.md` — technical validation vs scientific results rules;
+  fixed stale manifest text; smoke v1.3 registered as `TECHNICAL_VALIDATION_ONLY`.
+* Updated `00_governance/DECISION_LOG.md` — CV-1 decision record.
+* No full training, no architecture/hyperparameter/manifest changes.
+* Status: CV-1 COMPLETE. Next phase: CV-2 (plan only, not executed).
+
+## 2026-07-10 — Phase CV-3A: C01 Custom CNN execution preparation
+
+* **Classification:** `EXECUTION_CONTROL_ONLY` — no scientific configuration changes.
+* Added `SEEDS_TO_RUN = [42]` to `notebooks/01_custom_cnn_v1_3.ipynb` with hard validation
+  `set(SEEDS_TO_RUN) ⊆ set(SEEDS)`; official campaign `SEEDS = [42, 123, 2026]` unchanged.
+* Training loop iterates `SEEDS_TO_RUN` (one seed per Colab session); C01 = seed 42.
+* Set `RUN_MODE = "full"` in Notebook 01 Cell 1 for intended C01 execution.
+* Created `documentation/C01_CUSTOM_CNN_FULL_RUNBOOK.md`.
+* Created `00_governance/C01_EXPECTED_ARTIFACT_CHECKLIST.md`.
+* Created `00_governance/C01_POST_RUN_VALIDATION_PROCEDURE.md`.
+* Created `00_governance/CV3A_C01_PREPARATION_REPORT.md`.
+* Updated `00_governance/DECISION_LOG.md` — CV-3A execution-control decision.
+* **No training executed.** No C01 artifacts fabricated. C02/C03/TL not started.
+* Launch decision: `C01_READY_WITH_OPERATOR_CHECKS`.
+
+## 2026-07-11 — Phase CV-3C: Kaggle portability, execution-control unification, preflight package
+
+* **Classification:** `EXECUTION_CONTROL_ONLY` + `PATH_PORTABILITY_ONLY` + `PREFLIGHT_DIAGNOSTIC_ONLY` — no scientific configuration changes.
+* Added `SEEDS_TO_RUN` with validation to `02_mobilenetv2_v1_3.ipynb` and `03_efficientnetb0_v1_3.ipynb`; unified semantics across NB01–03.
+* Added `src/platform_config.py` and platform-aware Cells 4–5 in notebooks 01–03 (conditional Colab Drive mount; Kaggle path overrides).
+* Created `src/preflight_diagnostics.py` and `notebooks/00_kaggle_preflight_cv3c.ipynb` (K0–K4; K5 optional, not auto-run).
+* Created governance: `CV3C_PRE_PATCH_AUDIT.md`, `EXECUTION_CONTROL_UNIFICATION_CV3C.md`, `CV3C_NOTEBOOK_VALIDATION_REPORT.md`, `CV3C_SCIENTIFIC_INVARIANCE_AUDIT.md`, `CV3C_IMPLEMENTATION_REPORT.md`.
+* Created `documentation/KAGGLE_PREFLIGHT_AND_C01_OPERATOR_RUNBOOK.md`, `TRAINING_EXECUTION_GUIDE_INDEX.md`.
+* Updated `MINIMAL_REMOTE_TRAINING_PACKAGE.md`, `KAGGLE_9_RUN_CAMPAIGN_PLAN.md`, `DECISION_LOG.md`, `PROJECT_STATUS.md`.
+* **No training executed.** No Kaggle K0–K4 PASS claimed without runtime evidence.
+* Verdict: `CV3C_COMPLETE_WITH_PREFLIGHT_PENDING`.

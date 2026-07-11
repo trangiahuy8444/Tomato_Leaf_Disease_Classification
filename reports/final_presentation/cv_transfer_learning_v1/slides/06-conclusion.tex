@@ -1,0 +1,39 @@
+\section{Kết luận \& Hướng mở}
+
+\begin{frame}{Kết luận \& hạn chế}
+    \small
+    \begin{itemize}
+        \setlength{\itemsep}{0.15em}
+        \item Đã thiết lập tập chia \textbf{canonical} có kiểm soát rò rỉ nhóm nguồn (10\,853 ảnh; manifest PASS).
+        \item Đã khóa protocol so sánh \textbf{công bằng} cho ba mô hình (cùng dữ liệu, seed, augmentation, chọn checkpoint theo val).
+        \item Pipeline huấn luyện và đánh giá đã qua \textbf{smoke validation} --- sẵn sàng full-mode.
+        \item So sánh khoa học giữa Custom CNN và Transfer Learning \textbf{chưa thể kết luận} --- chờ kết quả full-mode chính thức.
+    \end{itemize}
+
+    \vspace{0.2em}
+    \footnotesize
+    \textbf{Hạn chế:} Chưa có số liệu test chính thức; chưa đánh giá domain shift ngoài Kaggle; chưa triển khai giải thích mô hình (Grad-CAM).
+    Không kết luận mô hình nào tốt nhất trước khi có Mean test Macro F1 $\pm$ SD trên 3 seed.
+\end{frame}
+
+\begin{frame}{Hướng phát triển}
+    \small
+    \textbf{Hướng phát triển:}
+    \begin{itemize}
+        \setlength{\itemsep}{0.12em}
+        \item Chạy full-mode 9 runs trên Colab và điền kết quả theo \texttt{RESULT\_INJECTION\_CONTRACT}
+        \item Grad-CAM / giải thích quyết định mô hình
+        \item Đánh giá tổng quát hóa trên dataset công khai khác (khi có điều kiện)
+        \item Nén mô hình cho triển khai mobile
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Cảm ơn \& Q\&A}
+    \begin{center}
+        \vspace{2.2em}
+        \Large \BreeSerifFont Cảm ơn thầy và các bạn đã lắng nghe!
+
+        \vspace{1.2em}
+        \large Q \& A
+    \end{center}
+\end{frame}

@@ -1,0 +1,83 @@
+% Final Computer Vision presentation — Transfer Learning comparison
+% Version: cv_transfer_learning_v1 (2026-07-10)
+% Does NOT overwrite reports/presentation_custom_cnn/ (midterm)
+
+\documentclass[11pt, aspectratio=169]{beamer}
+
+\setbeamersize{text margin left=9mm, text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+
+\makeatletter
+\def\input@path{{./}}
+\makeatother
+\usetheme{HCMUE_Theme}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit}
+\usepackage{polyglossia}
+\usepackage{natbib}
+\setmainlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{Arial}
+\setsansfont{Arial}
+
+\newcommand{\pending}{\textcolor{HCMUERed}{\textbf{PENDING}}}
+\newcommand{\pendingnote}{\footnotesize\textit{PENDING\_OFFICIAL\_FULL\_RUN\_RESULTS}}
+
+% --- Tiêu đề slide: chỉ hiện tên slide ---
+\setbeamertemplate{frametitle}{
+    \vspace*{-0.5cm}
+    \hspace*{-2mm}
+    \BreeSerifFont\Large\insertframetitle
+    \par
+}
+
+% --- Footer: thêm tên section (không hiện "Phần X/6" trên tiêu đề) ---
+\setbeamertemplate{footline}{
+    \leavevmode
+    \hbox{%
+        \begin{beamercolorbox}[ht=2.5ex, dp=1.125ex, wd=\paperwidth]{foot}
+            \BreeSerifFont
+            \hspace*{3mm}
+            \inserttitle
+            \hfill
+            {\footnotesize\insertsection}
+            \hfill
+            \insertauthor
+            \hfill
+            \insertframenumber{} / \inserttotalframenumber
+            \hspace*{3mm}
+        \end{beamercolorbox}%
+    }
+}
+
+\title[Transfer Learning — bệnh lá cà chua]{\texorpdfstring{\BreeSerifFont Ứng dụng Transfer Learning và so sánh các mô hình học sâu}{Ung dung Transfer Learning va so sanh cac mo hinh hoc sau}}
+\subtitle{Báo cáo tiến độ · Môn Computer Vision}
+\author[Nhóm 2]{Học viên thực hiện: KHMT836012 Trần Gia Huy}
+\institute{Trường ĐH Sư phạm TP.HCM · GVHD: PGS.TS. Hoàng Văn Dũng}
+\date{10/07/2026}
+
+\begin{document}
+
+\begin{frame}
+    \maketitle
+\end{frame}
+
+\begin{frame}{Mục lục}
+    \tableofcontents
+\end{frame}
+
+\input{slides/01-intro}
+\input{slides/02-dataset}
+\input{slides/03-method}
+\input{slides/04-experiment}
+\input{slides/05-results}
+\input{slides/06-conclusion}
+
+\appendix
+\input{slides/99-backup}
+
+\end{document}

@@ -1,0 +1,69 @@
+\section{Pipeline thực thi}
+
+\begin{frame}{Pipeline thực thi end-to-end}
+    \begin{center}
+        \begin{tikzpicture}[
+            node distance=0.35cm and 0.28cm,
+            box/.style={draw=HCMUEBlue, fill=HCMUEBlue!8, rounded corners,
+                        minimum height=0.7cm, minimum width=1.55cm,
+                        align=center, font=\scriptsize, inner sep=3pt},
+            arr/.style={-{Stealth[length=2mm]}, thick, HCMUEBlue}
+        ]
+            \node[box] (eda) {EDA\\canonical};
+            \node[box, right=of eda] (man) {Manifest\\đóng băng};
+            \node[box, right=of man] (prep) {Tiền xử lý\\+ augment};
+            \node[box, right=of prep] (m1) {Custom\\CNN};
+            \node[box, right=of m1] (m2) {MobileNet\\V2};
+            \node[box, right=of m2] (m3) {Efficient\\NetB0};
+            \node[box, below=0.5cm of m2] (ckpt) {Checkpoint\\(val)};
+            \node[box, left=of ckpt] (test) {Test\\1 lần/seed};
+            \node[box, left=of test] (agg) {3 seed\\gộp};
+            \node[box, left=of agg] (cmp) {So sánh\\Macro F1};
+            \draw[arr] (eda) -- (man) -- (prep);
+            \draw[arr] (prep) -- (m1) -- (m2) -- (m3);
+            \draw[arr] (m3.south) |- (ckpt.east);
+            \draw[arr] (ckpt) -- (test) -- (agg) -- (cmp);
+        \end{tikzpicture}
+    \end{center}
+
+    \vspace{0.2em}
+    \footnotesize
+    Mỗi mô hình: 3 seed (42, 123, 2026). Smoke test pipeline: PASS --- \textbf{không} dùng số liệu smoke cho báo cáo.
+\end{frame}
+
+\begin{frame}{Thiết kế huấn luyện \& đánh giá}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \footnotesize
+            \renewcommand{\arraystretch}{1.15}
+            \begin{tabular}{p{2.4cm}p{4.2cm}}
+                \toprule
+                \textbf{Thành phần} & \textbf{Thiết kế đã khóa} \\
+                \midrule
+                Dữ liệu & Manifest \texttt{v3\_1\_1\_20260626T064606Z} \\
+                Input & $224 \times 224 \times 3$ \\
+                Huấn luyện & Colab GPU; batch 32; Adam \\
+                Early stopping & Val loss, patience 10 \\
+                Epoch (full) & CNN: 80; TL: 30+30 \\
+                Seeds & \textbf{42, 123, 2026} (cùng cho cả 3 mô hình) \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \footnotesize
+            \textbf{Chỉ số chính} (đăng ký trước):
+            \begin{itemize}
+                \setlength{\itemsep}{0.06em}
+                \item Mean test \textbf{Macro F1} $\pm$ SD (3 seed)
+                \item Bổ sung: Accuracy, weighted F1, chỉ số từng lớp
+                \item Cấp nhóm nguồn (phụ): gom theo \texttt{source\_group\_id}
+            \end{itemize}
+            % \vspace{0.15em}
+            % \begin{alertblock}{Ràng buộc}
+            %     \scriptsize
+            %     Checkpoint theo \textbf{val loss}. Tập kiểm tra \textbf{không} dùng để chọn kiến trúc, hyperparameter hay checkpoint.
+            % \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}

@@ -684,6 +684,82 @@ notebooks v1_3; `COLAB_TRAINING_GUIDE_v1_3.md`;
 
 ---
 
+---
+
+## 2026-07-10 — Phase CV-1: Computer Vision scope freeze & governance reconciliation
+
+**Quyết định:** Khóa phạm vi khoa học giữa kỳ (Custom CNN) và cuối kỳ (Transfer
+Learning + so sánh) trong một project duy nhất. Tạo `CV_PROJECT_SCOPE.md` làm
+tài liệu scope freeze. Không duplicate dataset/manifests/training logic. Không
+dùng V2 invalid manifests hoặc smoke artifacts cho báo cáo khoa học.
+
+**Protocol vs implementation (TL head):** `DOCUMENTATION_DRIFT — NOT A SCIENTIFIC
+BLOCKER`. `TRAINING_PROTOCOL_v1.md` §11 mô tả `GAP → Dense(256) → Dropout → Dense`;
+implementation thực tế: `GAP → Dropout(0.4) → Dense`. Smoke v1.3 đã train với
+implementation hiện tại. Amendment: `PROTOCOL_IMPLEMENTATION_RECONCILIATION_CV1.md`.
+Custom CNN (giữa kỳ) không drift. TL drift chỉ ảnh hưởng cuối kỳ — cần user
+xác nhận trước full TL runs (không blocker cho CV-2 Custom CNN gate).
+
+**Artifact schema:** `ARTIFACT_SCHEMA_v1_3.md` là canonical cho notebooks `*_v1_3`.
+`ARTIFACT_SCHEMA.md` giữ làm historical reference. Aggregation layer (`seed_results.csv`,
+`summary_results.json`) planned — chưa implement Notebook 04.
+
+**Smoke v1.3 evidence (filesystem audit 2026-07-10):** Bundle verified;
+9/9 runs PASS; `READY_FOR_FULL_TRAINING` (technical only). Record:
+`SMOKE_V1_3_EVIDENCE_AUDIT_CV1.md`.
+
+**Ảnh hưởng:** `PROJECT_STATUS.md` (CV track granular statuses), `RESULT_REGISTRY.md`
+(classification rules), không sửa code/model/hyperparams/manifests/splits.
+
+**Trạng thái:** Phase CV-1 COMPLETE. Next: CV-2 Custom CNN Pre-Full Readiness Gate
+(plan in `CV_PROJECT_SCOPE.md` §6) — chờ user approval.
+
+---
+
+## 2026-07-10 — Phase CV-3A: SEEDS_TO_RUN execution override (EXECUTION_CONTROL_ONLY)
+
+**Quyết định:** Thêm cơ chế `SEEDS_TO_RUN` vào `notebooks/01_custom_cnn_v1_3.ipynb`
+để chạy một seed mỗi phiên Colab, bắt đầu với C01 (`SEEDS_TO_RUN = [42]`).
+Danh sách seed chính thức `SEEDS = [42, 123, 2026]` **không đổi**. Validation cứng:
+`set(SEEDS_TO_RUN) ⊆ set(SEEDS)` và không rỗng.
+
+**Phân loại:** `EXECUTION_CONTROL_ONLY` — không thay đổi dataset, manifests, split,
+augmentation, kiến trúc, optimizer, learning rate, epoch limits, early stopping,
+checkpoint selection, evaluation protocol, artifact schema.
+
+**Lý do:** CV-2 `CONDITIONAL_GO` khuyến nghị 1 seed/session để giảm rủi ro timeout/OOM
+trên Colab; C01 là run full-mode đầu tiên cần isolation seed 42.
+
+**Ảnh hưởng:** Cell 9 loop `for seed in SEEDS_TO_RUN`. C02/C03: operator đổi
+`SEEDS_TO_RUN` sau khi run trước validated. Notebooks 02/03 chưa patch (ngoài phạm vi CV-3A).
+
+**Trạng thái:** CV-3A COMPLETE. C01 launch: `C01_READY_WITH_OPERATOR_CHECKS`.
+Không training từ Cursor. Không đăng ký RESULT_REGISTRY cho đến post-run validation.
+
+---
+
+## 2026-07-11 — Phase CV-3C: Kaggle portability + execution-control unification + preflight
+
+**Quyết định:** Triển khai lớp cấu hình nền tảng (`src/platform_config.py`) và thống nhất
+`SEEDS_TO_RUN` trên cả ba notebook v1_3; tạo gói preflight Kaggle (`00_kaggle_preflight_cv3c.ipynb`)
+không chạy full-mode training.
+
+**Phân loại:**
+- `EXECUTION_CONTROL_ONLY` — `SEEDS_TO_RUN` trên NB02/03, validation duplicate/empty/subset
+- `PATH_PORTABILITY_ONLY` — Cells 4–5 platform-aware; Colab mount có điều kiện
+- `PREFLIGHT_DIAGNOSTIC_ONLY` — K0–K4 + K3 preprocessing diagnostic
+
+**Không thay đổi:** manifests, split, augmentation, architecture, optimizer, LR, epochs,
+patience, checkpoint policy, evaluation metrics, preprocessing code.
+
+**Ảnh hưởng:** NB01–03 dùng `configure_paths()`; campaign `SEEDS=[42,123,2026]` giữ nguyên;
+operator chạy preflight trước Kaggle pilot; C01 Colab runbook vẫn hợp lệ (`RUNBOOK_SUPPLEMENT`).
+
+**Trạng thái:** `CV3C_COMPLETE_WITH_PREFLIGHT_PENDING`. K0–K4 runtime PASS chưa có —
+chờ operator trên Kaggle. Không training. Không kết quả khoa học.
+
+---
+
 ## (placeholder) — Quyết định chọn model checkpoint cuối cùng cho inference demo
 
 **Trạng thái:** Chưa quyết định. Chỉ thực hiện sau khi `04_model_comparison.ipynb`

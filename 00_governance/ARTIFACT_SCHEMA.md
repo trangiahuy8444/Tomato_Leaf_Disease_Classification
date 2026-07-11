@@ -1,5 +1,9 @@
 # ARTIFACT_SCHEMA.md — Schema artifact & quy tắc resume cho Notebook 01–03
 
+> **Historical reference (pre-v1_3 flat-file layout).**  
+> **Canonical schema for official experiments:** `ARTIFACT_SCHEMA_v1_3.md` (per-run directories, notebooks `*_v1_3.ipynb`).  
+> This file is retained for traceability — do not delete.
+
 Viết trước khi Notebook 01–03 (Giai đoạn 3B, huấn luyện Custom CNN /
 MobileNetV2 / EfficientNetB0) được triển khai đầy đủ, để mọi notebook huấn
 luyện sau này tuân theo cùng một cấu trúc artifact — tránh tình trạng mỗi

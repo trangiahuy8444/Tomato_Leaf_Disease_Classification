@@ -1,0 +1,290 @@
+% Phụ lục / backup — chi tiết kỹ thuật cho Q&A (không trình bày trong 12–15 phút chính)
+
+\section{Phụ lục}
+
+\begin{frame}{Phụ lục: Quy trình EDA chi tiết}
+    \small
+    \begin{center}
+        \begin{tikzpicture}[
+            node distance=0.35cm and 0.25cm,
+            flowstep/.style={draw=HCMUEBlue, rounded corners, minimum height=0.65cm,
+                         minimum width=2.1cm, align=center, font=\scriptsize, inner sep=3pt},
+            arr/.style={-{Stealth[length=2mm]}, thick, HCMUEBlue}
+        ]
+            \node[flowstep] (s1) {Tải Kaggle};
+            \node[flowstep, right=of s1] (s2) {Kiểm kê\\thư mục};
+            \node[flowstep, right=of s2] (s3) {Decode \&\\làm sạch};
+            \node[flowstep, right=of s3] (s4) {Nhóm\\nguồn};
+            \node[flowstep, below=0.45cm of s2] (s5) {Chia\\70/15/15};
+            \node[flowstep, right=of s5] (s6) {Kiểm tra\\leakage};
+            \node[flowstep, right=of s6] (s7) {Đóng băng\\manifest};
+            \draw[arr] (s1) -- (s2);
+            \draw[arr] (s2) -- (s3);
+            \draw[arr] (s3) -- (s4);
+            \draw[arr] (s4.south) |- (s5.north);
+            \draw[arr] (s5) -- (s6);
+            \draw[arr] (s6) -- (s7);
+        \end{tikzpicture}
+    \end{center}
+    \footnotesize
+    Run \texttt{v3\_1\_1\_20260626T064606Z}; SHA256 ZIP đã xác minh.
+\end{frame}
+
+\begin{frame}{Phụ lục: Kiểm kê \& exact duplicates}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \footnotesize
+            \textbf{Inventory:}
+            \begin{itemize}
+                \setlength{\itemsep}{0.06em}
+                \item Layout presplit: 2 partition, 20 thư mục lớp
+                \item 10 lớp, mỗi lớp 1\,100 ảnh ban đầu
+                \item SHA256 cho mỗi file
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \footnotesize
+            \textbf{Exact duplicates:}
+            \begin{itemize}
+                \setlength{\itemsep}{0.06em}
+                \item 135 nhóm SHA256 trùng
+                \item 147 ảnh loại khỏi split
+                \item 0 xung đột nhãn
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục: Source-group lineage}
+    \small
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Phân tích tên file: bỏ tiền tố lớp và đuôi UUID-augment
+        \item 9\,828 nhóm nguồn duy nhất (inventory); 9\,822 trong tập chia cuối
+        \item 661 nhóm có $\geq 2$ ảnh (1\,833 ảnh)
+        \item Thuật toán: Group-aware greedy stratified split v3, seed 42
+        \item Tỉ lệ thực tế: 69.99\% / 15.00\% / 15.01\%
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Phụ lục: Phân bố lớp (toàn bộ tập)}
+    \begin{center}
+        \includegraphics[width=0.92\textwidth,height=0.72\textheight,keepaspectratio]{images/eda/dataset_class_distribution.png}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Phụ lục: Tiền xử lý \& augmentation}
+    \small
+    \textbf{Tiền xử lý} (train, val, test):
+    \begin{itemize}
+        \setlength{\itemsep}{0.06em}
+        \footnotesize
+        \item Resize $224 \times 224$; Custom CNN: rescale $1/255$
+        \item TL: \texttt{preprocess\_input} ImageNet theo backbone
+    \end{itemize}
+    \textbf{Augmentation} (chỉ train): flip, xoay $\pm 10^\circ$, dịch 5\%, zoom 10\%, contrast $\pm 10\%$.
+\end{frame}
+
+\begin{frame}{Phụ lục: Ví dụ ảnh mẫu (1/2)}
+    \begin{center}
+        \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{images/eda/sample_images_part1.png}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Phụ lục: Ví dụ ảnh mẫu (2/2)}
+    \begin{center}
+        \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{images/eda/sample_images_part2.png}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Phụ lục: Toàn vẹn dữ liệu chi tiết}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \footnotesize
+            \textbf{Làm sạch:}
+            \begin{itemize}
+                \setlength{\itemsep}{0.06em}
+                \item 135 nhóm trùng byte-identical (SHA256)
+                \item \textbf{147 ảnh} loại khỏi split
+                \item 0 xung đột nhãn trong nhóm trùng
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \footnotesize
+            \textbf{Kiểm soát rò rỉ:}
+            \begin{itemize}
+                \setlength{\itemsep}{0.06em}
+                \item \textbf{0} nhóm nguồn xuyên train/val/test
+                \item \texttt{split\_validation}: \textbf{PASS}
+                \item Manifest \textbf{đóng băng} --- ba mô hình dùng chung
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục: Transfer Learning --- hai giai đoạn}
+    \small
+    \begin{center}
+        \begin{tikzpicture}[
+            node distance=0.7cm and 0.7cm,
+            box/.style={draw=HCMUEBlue, rounded corners, minimum width=2.8cm,
+                        minimum height=1.0cm, align=center, font=\small},
+            arr/.style={-{Stealth[length=2.5mm]}, thick, HCMUEBlue}
+        ]
+            \node[box] (s1) {Giai đoạn 1:\\Backbone đóng băng\\+ đầu phân loại};
+            \node[box, right=of s1] (s2) {Giai đoạn 2:\\Tinh chỉnh có chọn lọc};
+            \node[box, right=of s2] (eval) {Chọn checkpoint\\theo val loss};
+            \draw[arr] (s1) -- (s2) -- (eval);
+        \end{tikzpicture}
+    \end{center}
+    \footnotesize
+    Backbone ImageNet \citep{keras2024applications}; đầu phân loại: GAP $\rightarrow$ Dropout(0.4) $\rightarrow$ Dense(10).
+\end{frame}
+
+\begin{frame}{Phụ lục: MobileNetV2 vs EfficientNetB0}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{MobileNetV2} \citep{sandler2018mobilenetv2}
+            \footnotesize
+            \begin{itemize}
+                \setlength{\itemsep}{0.08em}
+                \item Kiến trúc \textbf{nhẹ} --- phù hợp GPU Colab và triển khai di động
+                \item Inverted residuals + depthwise conv
+                \item Nhánh \textbf{ưu tiên hiệu quả / chi phí thấp}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{EfficientNetB0} \citep{tan2019efficientnet}
+            \footnotesize
+            \begin{itemize}
+                \setlength{\itemsep}{0.06em}
+                \item \textbf{Compound scaling}
+                \item Thiết kế hướng tới tỷ lệ hiệu năng--tính toán tốt
+                \item Nhánh \textbf{ưu tiên hiệu năng}
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục: Chỉ số đánh giá \& chọn mô hình}
+    \small
+    \textbf{Chỉ số chính} (đã đăng ký trước khi có kết quả):
+    \begin{itemize}
+        \setlength{\itemsep}{0.08em}
+        \footnotesize
+        \item Mean test \textbf{Macro F1} trên 3 seed $\pm$ \textbf{độ lệch chuẩn}
+        \item Bổ sung: Accuracy, weighted F1, chỉ số từng lớp, confusion matrix
+        \item Cấp nhóm nguồn (phụ): gom dự đoán theo \texttt{source\_group\_id}
+    \end{itemize}
+    \textbf{Khi Macro F1 gần tương đương} ($|\Delta| < 0{,}005$): độ ổn định qua seed
+    $\rightarrow$ số tham số $\rightarrow$ dung lượng mô hình $\rightarrow$ độ trễ inference.
+\end{frame}
+
+\begin{frame}{Phụ lục: Khung phân tích kết quả sau full-mode}
+    \small
+    Sau khi có artifact chính thức, phân tích theo thứ tự:
+    \begin{enumerate}
+        \setlength{\itemsep}{0.12em}
+        \footnotesize
+        \item \textbf{Macro F1 $\pm$ SD} (3 seed) --- so sánh chính giữa 3 mô hình
+        \item Accuracy và chỉ số từng lớp (Precision / Recall / F1)
+        \item Confusion matrix --- cặp lớp dễ nhầm
+        \item Phân tích lỗi: ảnh misclassification trên tập kiểm tra
+        \item Trade-off hiệu năng -- độ phức tạp (tham số, dung lượng, thời gian train)
+    \end{enumerate}
+    \footnotesize
+    Không điền số liệu cho đến khi \texttt{RUN\_MODE="full"} hoàn tất và được audit.
+\end{frame}
+
+\begin{frame}{Phụ lục: Bước thực thi tiếp theo}
+    \small
+    \begin{enumerate}
+        \setlength{\itemsep}{0.12em}
+        \item Kiểm tra sẵn sàng Colab: manifest, \texttt{src/}, \texttt{RUN\_MODE="full"}
+        \item Huấn luyện Custom CNN (3 seed) --- baseline
+        \item Huấn luyện MobileNetV2 và EfficientNetB0 (3 seed mỗi mô hình)
+        \item Tổng hợp kết quả, điền khung phân tích, chọn mô hình theo policy
+        \item Hoàn thiện báo cáo kết quả và phân tích lỗi
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Phụ lục: Custom CNN chi tiết}
+    \scriptsize
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Block} & \textbf{Layers} \\
+        \midrule
+        Input & Rescaling $1/255$ \\
+        Block 1--4 & Conv2D + BN + ReLU + MaxPool (32$\rightarrow$256) \\
+        Head & GAP $\rightarrow$ Dense(256) $\rightarrow$ Dropout(0.4) $\rightarrow$ Softmax(10) \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+\begin{frame}{Phụ lục: MobileNetV2 cấu hình}
+    \small
+    \footnotesize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Thành phần} & \textbf{Thiết kế} \\
+        \midrule
+        Backbone & MobileNetV2 (ImageNet), đóng băng giai đoạn 1 \\
+        Fine-tune & Mở khóa 50 lớp cuối \\
+        Epoch (full) & 30 + 30 \\
+        LR & $10^{-3}$ $\rightarrow$ $10^{-5}$ \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+\begin{frame}{Phụ lục: EfficientNetB0 cấu hình}
+    \small
+    \footnotesize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Thành phần} & \textbf{Thiết kế} \\
+        \midrule
+        Backbone & EfficientNetB0 (ImageNet), đóng băng giai đoạn 1 \\
+        Fine-tune & Mở khóa toàn backbone; BN inference mode \\
+        Epoch (full) & 30 + 30 \\
+        LR & $10^{-3}$ $\rightarrow$ $10^{-5}$ \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+\begin{frame}{Phụ lục: Bảng hyperparameter}
+    \scriptsize
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Hyperparameter} & \textbf{Custom CNN} & \textbf{MobileNetV2} & \textbf{EfficientNetB0} \\
+        \midrule
+        Batch size & 32 & 32 & 32 \\
+        Epoch (full) & 80 & 30+30 & 30+30 \\
+        Early stopping patience & 10 & 10 & 10 \\
+        Seeds & \multicolumn{3}{c}{42, 123, 2026} \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+\begin{frame}{Phụ lục: Hướng phát triển}
+    \small
+    \begin{itemize}
+        \setlength{\itemsep}{0.12em}
+        \item Grad-CAM / giải thích quyết định mô hình
+        \item Ảnh điều kiện thực địa (domain shift)
+        \item Nén mô hình cho triển khai mobile
+    \end{itemize}
+    \footnotesize
+    Ngoài phạm vi báo cáo tiến độ hiện tại.
+\end{frame}
+
+\begin{frame}{Tài liệu tham khảo}
+    \tiny
+    \bibliographystyle{plainnat}
+    \bibliography{references}
+\end{frame}

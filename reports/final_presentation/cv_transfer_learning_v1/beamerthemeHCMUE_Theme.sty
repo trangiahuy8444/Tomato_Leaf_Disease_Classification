@@ -1,0 +1,93 @@
+\ProvidesPackage{beamerthemeHCMUE_Theme}
+
+% ==============================================
+% 1. KHAI BÁO GÓI & ĐỊNH NGHĨA
+% ==============================================
+\usepackage{fontspec}
+
+% --- Định nghĩa Font ---
+% Fallback an toàn nếu thiếu font
+\IfFontExistsTF{BreeSerif.otf}{
+    \newfontfamily\BreeSerifFont{BreeSerif.otf}[Path = HCMUE/fonts/]
+}{
+    \newfontfamily\BreeSerifFont{Arial}
+}
+
+\IfFontExistsTF{iCielNabila.ttf}{
+    \newfontfamily\brandFont{iCielNabila.ttf}[Path = HCMUE/fonts/]
+}{
+    \newfontfamily\brandFont{Georgia}
+}
+
+% --- Định nghĩa Màu ---
+\definecolor{HCMUEBlue}{RGB}{18, 72, 116}
+\definecolor{HCMUERed}{RGB}{207, 55, 61}
+
+% ==============================================
+% 2. CẤU HÌNH HEADER (LOGO)
+% ==============================================
+\setbeamertemplate{headline}{
+    \vspace*{3mm}
+    \hspace*{3mm}
+    \includegraphics[width=0.6\paperwidth]{HCMUE/images/Logo_kem_chu/Logo-HCMUE-ENG-1-co-vien.png}
+    \vspace*{3mm}
+}
+
+% ==============================================
+% 3. CẤU HÌNH TIÊU ĐỀ SLIDE (FRAMETITLE)
+% ==============================================
+\setbeamercolor{frametitle}{fg=HCMUEBlue}
+\setbeamertemplate{frametitle}{
+    \vspace*{-0.5cm}
+    \hspace*{-2mm}
+    \BreeSerifFont \Large
+    \insertframetitle
+    \par
+}
+
+% ==============================================
+% 4. CẤU HÌNH CHÂN TRANG (FOOTER)
+% ==============================================
+\setbeamercolor{foot}{fg=white, bg=HCMUEBlue}
+\setbeamertemplate{footline}{
+    \leavevmode
+    \hbox{%
+        \begin{beamercolorbox}[ht=2.5ex, dp=1.125ex, wd=\paperwidth]{foot}
+            \BreeSerifFont
+            \hspace*{3mm}
+            \inserttitle
+            \hfill
+            \insertauthor
+            \hfill
+            \insertframenumber{} / \inserttotalframenumber
+            \hspace*{3mm}
+        \end{beamercolorbox}%
+    }
+}
+
+% ==============================================
+% 5. CẤU HÌNH KHÁC (ITEMIZE, BLOCKS)
+% ==============================================
+% Bullet points
+\setbeamercolor{itemize item}{fg=HCMUEBlue}
+\setbeamercolor{itemize subitem}{fg=HCMUERed}
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{itemize subitem}[triangle]
+
+% Blocks
+\setbeamercolor{block title}{bg=HCMUEBlue,fg=white}
+\setbeamercolor{block body}{bg=HCMUEBlue!10,fg=black}
+\setbeamercolor{alertblock title}{bg=HCMUERed,fg=white}
+\setbeamercolor{alertblock body}{bg=HCMUERed!10,fg=black}
+
+% ==============================================
+% 6. CẤU HÌNH MỤC LỤC (TOC BUTTONS) - MỚI THÊM
+% ==============================================
+% [ball] tạo ra hình cầu 3D, [square] tạo hình vuông phẳng, [circle] hình tròn phẳng
+\setbeamertemplate{section in toc}[ball] 
+\setbeamertemplate{subsection in toc}[ball]
+
+% Chỉnh màu cho cái "Button số"
+% 'section number projected' là tên class màu của cái nút số đó
+\setbeamercolor{section number projected}{bg=HCMUEBlue,fg=white}
+\setbeamercolor{subsection number projected}{bg=HCMUERed,fg=white}

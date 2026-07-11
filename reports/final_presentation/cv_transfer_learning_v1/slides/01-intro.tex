@@ -1,0 +1,33 @@
+\section{Bối cảnh \& Bài toán}
+
+\begin{frame}{Bối cảnh}
+    \small
+    \textbf{Bệnh trên lá cà chua} gây thiệt hại năng suất và chất lượng nông sản \citep{matic2021tomato}.
+    Phân loại ảnh lá tự động hỗ trợ chẩn đoán sớm tại hiện trường.
+
+    \vspace{0.3em}
+    \begin{itemize}
+        \setlength{\itemsep}{0.12em}
+        \item So sánh \textbf{ba hướng}: Custom CNN (from-scratch) và hai mô hình học chuyển giao (Transfer Learning)
+        \item Dataset: Kaggle \texttt{kaustubhb999/tomatoleaf} \citep{kaggle_tomatoleaf}
+        \item Đối tượng: Custom CNN, MobileNetV2, EfficientNetB0 trên \textbf{cùng} pipeline
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Bài toán \& mục tiêu}
+    \begin{center}
+        \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{images/problem_statement_pipeline.png}
+    \end{center}
+    \vspace{-0.2em}
+    \small
+    \textbf{Đầu vào:} ảnh RGB $224 \times 224$ \quad
+    \textbf{Đầu ra:} 1 trong 10 lớp (9 bệnh + lá khỏe) \quad
+    \textbf{Bài toán:} phân loại ảnh đa lớp.
+
+    % \vspace{0.15em}
+    % \begin{alertblock}{Câu hỏi trung tâm}
+    %     \footnotesize
+    %     Học chuyển giao có cải thiện phân loại bệnh lá cà chua so với CNN from-scratch không,
+    %     và mô hình nào cân bằng tốt nhất giữa hiệu năng và chi phí?
+    % \end{alertblock}
+\end{frame}

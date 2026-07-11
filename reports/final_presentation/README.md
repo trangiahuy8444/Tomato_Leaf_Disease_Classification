@@ -1,14 +1,29 @@
 # reports/final_presentation/README.md
 
-Slide báo cáo cuối kỳ.
+Slide báo cáo cuối kỳ Computer Vision.
 
-## TRẠNG THÁI
+## Trạng thái (2026-07-10)
 
-**CHƯA THỰC HIỆN.** Cùng điều kiện STOP CONDITION như
-`reports/final_report/README.md` — chỉ thực hiện ở Giai đoạn 6, sau khi có
-kết quả Colab thật đã được kiểm tra và đăng ký trong
-`00_governance/RESULT_REGISTRY.md`.
+**Bộ slide cấu trúc + phương pháp đã tạo** (chưa có kết quả khoa học định lượng):
 
-Sẽ dùng skill `latex-beamer-generator` (fallback style, xem
-`00_governance/DECISION_LOG.md`) để tạo `final_presentation.tex` /
-`final_presentation.pdf`.
+→ `cv_transfer_learning_v1/`
+
+| File | Mô tả |
+|---|---|
+| `cv_transfer_learning_v1/main.pdf` | PDF compiled (34 trang, gồm backup) |
+| `cv_transfer_learning_v1/speaker_notes_cv_final.md` | Speaker notes 12–15 phút |
+| `cv_transfer_learning_v1/README.md` | Hướng dẫn compile & cập nhật |
+
+Kết quả định lượng trên slide: **PENDING_OFFICIAL_FULL_RUN_RESULTS** — cập nhật sau CV-8.
+
+## Compile
+
+```bash
+cd reports/final_presentation/cv_transfer_learning_v1
+latexmk -pdf main.tex
+```
+
+## Liên quan
+
+* Giữa kỳ: `reports/presentation_custom_cnn/` (Custom CNN — không ghi đè)
+* Governance: `00_governance/CV_PROJECT_SCOPE.md`

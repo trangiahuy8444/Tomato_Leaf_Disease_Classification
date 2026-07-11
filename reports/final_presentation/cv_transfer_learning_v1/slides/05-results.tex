@@ -1,0 +1,70 @@
+\section{Thực nghiệm \& So sánh}
+
+\begin{frame}{Thiết kế thực nghiệm}
+    \small
+  Ma trận \textbf{9 runs} (3 mô hình $\times$ 3 seed) --- thiết kế đã khóa, \textbf{chưa có} kết quả full-mode:
+
+    \vspace{0.25em}
+    \begin{center}
+        \footnotesize
+        \renewcommand{\arraystretch}{1.25}
+        \begin{tabular}{lccc}
+            \toprule
+            \textbf{Mô hình} & \textbf{Seed 42} & \textbf{Seed 123} & \textbf{Seed 2026} \\
+            \midrule
+            Custom CNN (80 epoch) & Chờ full-mode & Chờ full-mode & Chờ full-mode \\
+            MobileNetV2 (30+30) & Chờ full-mode & Chờ full-mode & Chờ full-mode \\
+            EfficientNetB0 (30+30) & Chờ full-mode & Chờ full-mode & Chờ full-mode \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+
+    \vspace{0.2em}
+    \footnotesize
+    Augmentation chỉ trên train. Test đánh giá \textbf{đúng một lần}/seed sau khi checkpoint cố định theo val.
+    Smoke test 9/9 runs: PASS (xác thực kỹ thuật --- \textbf{không} báo cáo như kết quả khoa học).
+\end{frame}
+
+% --- RESULT INJECTION TARGET (see RESULT_INJECTION_CONTRACT.md) ---
+\begin{frame}{Kết quả \& so sánh mô hình}
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Đã hoàn thành}
+            \footnotesize
+            \begin{itemize}
+                \setlength{\itemsep}{0.08em}
+                \item Dữ liệu đã làm sạch và chia Train/Val/Test cố định
+                \item Kiểm soát rò rỉ nhóm nguồn (0 crossing)
+                \item Thiết kế 3 mô hình + protocol đánh giá
+                \item Smoke test pipeline v1.3: 9/9 runs PASS
+                \item Sẵn sàng full-mode trên Colab
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Chờ full-mode}
+            \footnotesize
+            \begin{itemize}
+                \setlength{\itemsep}{0.08em}
+                \item Huấn luyện 3 mô hình $\times$ 3 seed
+                \item Số liệu chính thức (Macro F1, Accuracy\ldots)
+                \item So sánh và chọn mô hình theo policy
+                \item Phân tích lỗi chi tiết
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.2em}
+    \footnotesize
+    \textbf{Khung phân tích sau full-mode:}
+    (1) Macro F1 $\pm$ SD $\rightarrow$
+    (2) chỉ số từng lớp $\rightarrow$
+    (3) confusion matrix $\rightarrow$
+    (4) misclassification $\rightarrow$
+    (5) trade-off hiệu năng--phức tạp.
+
+    % \vspace{0.1em}
+    % \footnotesize
+    % \textit{Chưa có artifact full-mode trong} \texttt{RESULT\_REGISTRY.md}.
+    % INJECT: comparison_table.csv → aggregate table / bar chart when VALID_OFFICIAL_RUN available
+\end{frame}

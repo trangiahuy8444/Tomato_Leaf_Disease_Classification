@@ -7,7 +7,7 @@
 > từ Google Colab (Giai đoạn 5) và Cursor đã kiểm tra tính đầy đủ/nhất quán
 > của artifact đó.
 
-> **`CANONICAL_FOR_TRAINING` (2026-06-26):**
+> **`CANONICAL_FOR_TRAINING` (2026-06-26, confirmed CV-1):**
 > Canonical EDA run `v3_1_1_20260626T064606Z` từ `notebooks/00_dataset_eda_v3_1_1.ipynb`.
 > ZIP: `tomato_eda_artifacts_v3_1_1_20260626T064606Z.zip`
 > SHA256: `052f2326b6fa9d901b208296097ae4c391736dcf7a91baff5404bb7ccd3cbbbf` (VERIFIED).
@@ -42,18 +42,31 @@
 > phản ánh đúng trạng thái hoàn tất pipeline) — đã sửa trong
 > `notebooks/00_dataset_eda_v3_1.ipynb` +
 > `documentation/COLAB_RUN_GUIDE_v3_1.md`, kiểm tra local nhẹ đầy đủ
-> (2026-06-24, xem [[DECISION_LOG]]). **Notebook hiện hành để chạy là
-> `00_dataset_eda_v3_1.ipynb`** (v3 vẫn giữ nguyên làm tài liệu lịch sử,
-> không dùng để sinh manifest mới) — nhưng **vẫn chưa có manifest hợp
-> lệ** cho đến khi người dùng chạy notebook v3.1 này thật trên Colab với
-> (Cập nhật 2026-06-26 — Cursor handoff): `00_governance/CURSOR_HANDOFF_AUDIT.md`
-> xác nhận lại trạng thái trên. V3.1 được vá nhỏ (ZIP path, metadata, ZIP
-> contents) và kiểm tra local synthetic PASS. **Vẫn chưa có manifest hợp lệ**
-> cho đến khi chạy Colab thật.
+> (2026-06-24, xem [[DECISION_LOG]]). Superseded by `00_dataset_eda_v3_1_1.ipynb`.
+> **(Cập nhật CV-1, 2026-07-10):** Manifest hợp lệ đã có — xem
+> `CANONICAL_EDA_RUN.md` (`v3_1_1_20260626T064606Z`, `CANONICAL_FOR_TRAINING`).
 
 > **Training results: NOT YET AVAILABLE** — no completed full-mode run registered.
 
-> **`TECHNICAL_SMOKE_PASS_WITH_FIXES_REQUIRED` (2026-06-26, v1_2 bundle):**
+> **Classification rules (CV-1, 2026-07-10):**
+> * **Technical pipeline validation** — smoke runs, integrity audits, environment checks.
+>   Tags: `TECHNICAL_VALIDATION_ONLY`, `NOT_FOR_REPORTING`, `NOT_SCIENTIFIC_RESULT`.
+> * **Official full-mode experimental results** — `RUN_MODE="full"`, `not_for_reporting: false`,
+>   registered in the scientific results table below after artifact audit.
+> * Smoke metrics must **never** appear in midterm/final reports or `04_model_comparison.ipynb`.
+
+> **`TECHNICAL_VALIDATION_ONLY` (2026-06-27, v1.3 smoke — CV-1 verified 2026-07-10):**
+> Bundle: `colab_artifacts/phase3b_smoke_v1_3_artifacts_20260627T015322Z.zip`
+> SHA256: `1166fe240042ca35e23142d91b2ea82aa35d42ef7f4ad08e299a91d9bcba754b`.
+> Inventory: `colab_artifacts/phase3b_smoke_v1_3_inventory_20260627T015322Z.json`.
+> **9/9 runs PASS** (custom_cnn × 3, mobilenetv2 × 3, efficientnetb0 × 3 seeds).
+> All: `status=completed`, `run_mode=smoke`, `not_for_reporting=true`.
+> **Status:** `TECHNICAL_VALIDATION_ONLY` / `NOT_FOR_REPORTING` / `NOT_SCIENTIFIC_RESULT`.
+> **Pipeline gate:** `READY_FOR_FULL_TRAINING` (technical readiness only — not scientific results).
+> Evidence: `00_governance/SMOKE_V1_3_EVIDENCE_AUDIT_CV1.md`.
+> **Do not register smoke metrics in the scientific results table below.**
+
+> **`TECHNICAL_SMOKE_PASS_WITH_FIXES_REQUIRED` (2026-06-26, v1_2 bundle — superseded by v1.3):**
 > Smoke artifact bundle `phase3b_smoke_v1_2_artifacts_20260626T163910Z.zip`
 > SHA256: `6a6f32a7cf0f38a725c2a946df07567424523abb7af80edf0ac7542749ae958e`.
 > Audit: Issues A–C PASS | SMOKE PIPELINE PASS | FULL TRAINING HOLD (Issues D–E).
@@ -90,7 +103,10 @@ Mỗi số liệu xuất hiện trong báo cáo cuối kỳ, slide cuối kỳ, 
 `04_model_comparison.ipynb` phải truy vết được về đúng một dòng trong bảng
 dưới đây, trỏ tới một file artifact cụ thể trong `colab_artifacts/`.
 
-## Bảng đăng ký (sẽ điền ở Giai đoạn 5)
+## Bảng đăng ký kết quả thực nghiệm chính thức (full-mode only)
+
+> Chỉ điền sau khi `RUN_MODE="full"` hoàn tất và artifact được audit.
+> Smoke runs không được đăng ký ở đây — xem mục `TECHNICAL_VALIDATION_ONLY` trên.
 
 | Model | Seed | File nguồn | Đường dẫn | Ngày nhận | Đã kiểm tra? |
 |---|---|---|---|---|---|

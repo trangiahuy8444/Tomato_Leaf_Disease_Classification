@@ -1,0 +1,61 @@
+\section{Giải pháp đề xuất}
+
+\begin{frame}{Tổng quan giải pháp đề xuất}
+    \small
+    \begin{center}
+        \begin{tikzpicture}[
+            node distance=0.5cm and 0.6cm,
+            box/.style={draw=HCMUEBlue, fill=HCMUEBlue!8, rounded corners,
+                        minimum height=0.85cm, minimum width=2.4cm,
+                        align=center, font=\footnotesize, inner sep=4pt},
+            arr/.style={-{Stealth[length=2.5mm]}, thick, HCMUEBlue}
+        ]
+            \node[box] (input) {Ảnh lá\\$224 \times 224$};
+            \node[box, below left=0.7cm and 0.2cm of input] (cnn) {Custom CNN\\from-scratch};
+            \node[box, below right=0.7cm and 0.2cm of input] (tl) {Transfer Learning\\ImageNet backbone};
+            \node[box, below=1.1cm of cnn] (head1) {GAP + Dense\\Softmax(10)};
+            \node[box, below=1.1cm of tl] (head2) {2 giai đoạn:\\đóng băng $\rightarrow$ fine-tune};
+            \node[box, below=1.0cm of head1] (out) {Nhãn bệnh\\(10 lớp)};
+            \draw[arr] (input.south) -| (cnn.north);
+            \draw[arr] (input.south) -| (tl.north);
+            \draw[arr] (cnn) -- (head1);
+            \draw[arr] (tl) -- (head2);
+            \draw[arr] (head1) -- (out);
+            \draw[arr] (head2) -- (out);
+        \end{tikzpicture}
+    \end{center}
+
+    \vspace{0.2em}
+    \footnotesize
+    So sánh \textbf{hai chiến lược học đặc trưng} trên cùng manifest đóng băng, cùng 3 seed và cùng protocol đánh giá.
+\end{frame}
+
+\begin{frame}{Ba mô hình nghiên cứu}
+    \small
+    \begin{center}
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{p{2.6cm}p{3.2cm}p{3.2cm}p{3.2cm}}
+            \toprule
+            \textbf{Tiêu chí} & \textbf{Custom CNN} & \textbf{MobileNetV2} & \textbf{EfficientNetB0} \\
+            \midrule
+            Học đặc trưng & Từ đầu & ImageNet TL & ImageNet TL \\
+            Giai đoạn huấn luyện & 1 stage (80 epoch) & 2 stage (30+30) & 2 stage (30+30) \\
+            Tham số & $\sim$460K & Nhẹ, depthwise conv & Compound scaling \\
+            Vai trò & Baseline from-scratch & Nhánh hiệu quả / nhẹ & Nhánh hiệu năng \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+
+    \vspace{0.25em}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \footnotesize
+            \textbf{Custom CNN:} 4 khối Conv (32$\rightarrow$256) + GAP + Dense(256) + Dropout(0.4).
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \footnotesize
+            \textbf{TL:} Backbone ImageNet \citep{keras2024applications}; checkpoint theo \textbf{val loss}.
+            Kết quả so sánh thực tế \textbf{chưa có} --- chờ full-mode.
+        \end{column}
+    \end{columns}
+\end{frame}
