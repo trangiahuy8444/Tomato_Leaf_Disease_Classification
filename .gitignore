@@ -18,7 +18,7 @@ kaggle.json
 *.pem
 
 # Large training outputs (recreated by re-running on Kaggle)
-kaggle_artifacts/
+colab_artifacts/
 
 # Archives and model weights
 *.zip
