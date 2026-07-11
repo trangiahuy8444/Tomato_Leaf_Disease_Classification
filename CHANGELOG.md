@@ -2,6 +2,21 @@
 
 Định dạng: `YYYY-MM-DD — Mô tả thay đổi (Giai đoạn liên quan)`.
 
+## 2026-07-11 — Chạy EDA thật trên Kaggle, vá lỗi bootstrap
+
+* Vá `ModuleNotFoundError: src` trên Kaggle: thêm cell bootstrap (git clone
+  repo vào `/kaggle/working/`) ở đầu `00_kaggle_preflight.ipynb`,
+  `02_custom_cnn.ipynb`, `03_mobilenetv2.ipynb`, `04_efficientnetb0.ipynb`.
+* Đặt mặc định `KAGGLE_DATASET_SLUG = "tomatoleaf"` trong 4 notebook trên
+  để `DATASET_ROOT` trỏ đúng `/kaggle/input/tomatoleaf`.
+* Người dùng chạy `01_dataset_eda.ipynb` thật trên Kaggle (dataset
+  `kaustubhb999/tomatoleaf`), tạo `RUN_ID=v3_1_1_20260711T063751Z`. SHA256
+  và số dòng của 3 manifest khớp bit-for-bit với lần chạy canonical cũ
+  (thuật toán split tái lập được, seed=42) — chỉ cần cập nhật
+  `CANONICAL_RUN_ID` trong `src/data_pipeline.py` và `src/platform_config.py`
+  (không cần đổi checksum/số liệu đã khoá). Cập nhật tham chiếu RUN_ID cũ
+  trong notebook 02–04 và 2 notebook tạo hình slide.
+
 ## 2026-07-11 — Làm lại từ đầu (restart)
 
 * Gộp phạm vi 2 môn Deep Learning + Computer Vision thành một đề tài

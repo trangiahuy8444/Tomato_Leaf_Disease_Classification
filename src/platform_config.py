@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 from typing import Dict, List, Optional
 
-CANONICAL_RUN_ID = "v3_1_1_20260626T064606Z"
+CANONICAL_RUN_ID = "v3_1_1_20260711T063751Z"
 MANIFEST_FILES = (
     "train_manifest.csv",
     "val_manifest.csv",

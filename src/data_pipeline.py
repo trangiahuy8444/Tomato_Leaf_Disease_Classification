@@ -25,7 +25,7 @@ from typing import Dict, List, Optional, Tuple
 # Canonical manifest SHA256 registry
 # ---------------------------------------------------------------------------
 
-CANONICAL_RUN_ID = "v3_1_1_20260626T064606Z"
+CANONICAL_RUN_ID = "v3_1_1_20260711T063751Z"
 
 CANONICAL_MANIFEST_SHA256: Dict[str, str] = {
     "train_manifest.csv": "467174f686e52cc95c5c0521f0afbbeecfacf0b4d80d16294777bb5b189063a7",
