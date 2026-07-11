@@ -2,6 +2,35 @@
 
 Định dạng: `YYYY-MM-DD — Mô tả thay đổi (Giai đoạn liên quan)`.
 
+## 2026-07-11 — Làm lại từ đầu (restart)
+
+* Gộp phạm vi 2 môn Deep Learning + Computer Vision thành một đề tài
+  thống nhất: "Ứng dụng Transfer Learning và so sánh các mô hình học sâu
+  trong nhận diện và phân loại bệnh trên lá cà chua từ hình ảnh", dùng
+  chung dataset `kaustubhb999/tomatoleaf`. Chuyển hẳn sang chạy trên
+  Kaggle Notebook, bỏ Colab và local GPU.
+* Commit snapshot toàn bộ trạng thái cũ trước khi dọn dẹp (`git log` —
+  "Snapshot before project restart / cleanup") để có thể khôi phục nếu
+  cần.
+* Xóa `00_governance/` (37 file quy trình/audit), `documentation/` (23
+  file hướng dẫn Colab/local, nhiều bản trùng lặp), `scripts/` (9 script
+  tạo/patch notebook), `colab_artifacts/` (709 file kết quả smoke-test
+  trên Colab) — không còn phù hợp với hướng chạy trên Kaggle.
+* Xóa các bản notebook cũ/trùng lặp trong `notebooks/`, giữ lại bản mới
+  nhất của mỗi notebook và đổi tên bỏ hậu tố phiên bản: đổi
+  `00_kaggle_preflight_cv3c.ipynb` → `00_kaggle_preflight.ipynb`,
+  `00_dataset_eda_v3_1_1.ipynb` → `01_dataset_eda.ipynb`,
+  `01_custom_cnn_v1_3.ipynb` → `02_custom_cnn.ipynb`,
+  `02_mobilenetv2_v1_3.ipynb` → `03_mobilenetv2.ipynb`,
+  `03_efficientnetb0_v1_3.ipynb` → `04_efficientnetb0.ipynb`.
+* Xóa file lẻ ở root không còn cần thiết: `00_dataset_eda_v2_executed.ipynb`,
+  `tomato_eda_artifacts.zip`, `environment_local_notes.md`,
+  `requirements_local_gpu.txt`; đổi tên `requirements_colab.txt` →
+  `requirements.txt`.
+* Giữ nguyên `reports/`, `exported_pdfs/`, `assets/`, và toàn bộ module
+  trong `src/` (bao gồm `platform_config.py` — đã hỗ trợ sẵn đường dẫn
+  Kaggle). Viết lại `README.md` và `PROJECT_STATUS.md` theo phạm vi mới.
+
 ## 2026-06-21
 
 * Khởi tạo dự án `Tomato_Leaf_Disease_Classification/` trong

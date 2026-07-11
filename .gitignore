@@ -17,13 +17,8 @@ kaggle.json
 .env
 *.pem
 
-# Large training outputs (recreated on GPU machine)
-colab_artifacts/custom_cnn/
-colab_artifacts/mobilenetv2/
-colab_artifacts/efficientnetb0/
-colab_artifacts/comparison/
-colab_artifacts/inference/
-colab_artifacts/manifests/
+# Large training outputs (recreated by re-running on Kaggle)
+kaggle_artifacts/
 
 # Archives and model weights
 *.zip
